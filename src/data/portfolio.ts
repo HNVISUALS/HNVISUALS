@@ -498,7 +498,6 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     },
     role: { pt: 'Edição Educacional', en: 'Educational Editing' },
     tools: ['Premiere Pro'],
-    featured: true,
   },
   {
     id: 'exemplo-aula',

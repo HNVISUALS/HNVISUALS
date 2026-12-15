@@ -10,7 +10,7 @@ interface ServicesSectionProps {
 }
 
 /**
- * 02 // SERVIÇOS (Darkroom Charcoal surface for crisp contrast between 01 Reels and 03 IA)
+ * 03 // SERVIÇOS (Cream Paper editorial cards contrasting cleanly between 02 Reels and 04 IA)
  */
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onFilterPortfolio }) => {
   const { t } = useLanguage();
@@ -18,18 +18,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onFilterPortfo
   return (
     <section
       id="services"
-      className="relative bg-[#101112] text-[#f2e8d8] editorial-grid-bg py-18 sm:py-24 overflow-hidden"
+      className="relative bg-[#f2e8d8] text-[#101112] py-18 sm:py-24 overflow-hidden"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-dashed border-[#684638]/70 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b-2 border-[#101112] pb-8">
           <div className="lg:col-span-7 space-y-3">
             <InkStampBadge variant="red">{t.services.eyebrow}</InkStampBadge>
-            <h2 className="font-display text-4xl sm:text-5xl xl:text-6xl font-black leading-[0.94] tracking-tight text-[#f2e8d8]">
+            <h2 className="font-display text-4xl sm:text-5xl xl:text-6xl font-black leading-[0.94] tracking-tight text-[#101112]">
               {t.services.titleStart}{' '}
               <span className="italic text-[#e50920]">{t.services.titleAccent}</span>
             </h2>
           </div>
-          <p className="lg:col-span-5 text-sm sm:text-base text-[#dfd2be] leading-relaxed">
+          <p className="lg:col-span-5 text-sm sm:text-base text-[#1d2021] leading-relaxed font-medium">
             {t.services.subtitle}
           </p>
         </div>
@@ -39,39 +39,39 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onFilterPortfo
           {t.services.items.map((item, idx) => (
             <article
               key={item.id}
-              className={`flex flex-col justify-between border bg-[#171A1B] p-6 transition-colors ${
+              className={`flex flex-col justify-between border-2 border-[#101112] bg-[#f8f2e8] p-6 transition-shadow ${
                 idx === 0
-                  ? 'border-[#e50920] shadow-[5px_5px_0px_#e50920]'
-                  : 'border-[#f2e8d8]/15 hover:border-[#e50920]'
+                  ? 'shadow-[5px_5px_0px_#e50920]'
+                  : 'shadow-[5px_5px_0px_#101112] hover:shadow-[5px_5px_0px_#e50920]'
               }`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px] font-bold uppercase tracking-[0.14em]">
                   <span className="text-[#e50920]">0{idx + 1} //</span>
-                  <span className="bg-[#101112] border border-[#f2e8d8]/15 px-2 py-0.5 text-[10px] text-[#f2e8d8]">
+                  <span className="bg-[#101112] px-2 py-0.5 text-[10px] text-[#f2e8d8]">
                     {item.badge}
                   </span>
                 </div>
 
-                <h3 className="font-display text-2xl font-extrabold text-[#f2e8d8] leading-tight">
+                <h3 className="font-display text-2xl font-extrabold text-[#101112] leading-tight">
                   {item.title}
                 </h3>
 
-                <p className="text-sm text-[#dfd2be] leading-relaxed">{item.desc}</p>
+                <p className="text-sm text-[#1d2021]/90 leading-relaxed">{item.desc}</p>
 
                 {item.placeholderNote && !item.placeholderNote.trim().startsWith('[INSERIR') && (
-                  <div className="font-mono-tech text-[11px] text-[#f2e8d8] border-l-2 border-[#e50920] pl-2.5 py-0.5">
+                  <div className="font-mono-tech text-[11px] text-[#684638] border-l-2 border-[#e50920] pl-2.5 py-0.5">
                     {item.placeholderNote}
                   </div>
                 )}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-[#684638]/60 pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-[#684638]/50 pt-4">
                 {item.portfolioCategory ? (
                   <button
                     type="button"
                     onClick={() => onFilterPortfolio(item.portfolioCategory!)}
-                    className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold uppercase tracking-[0.14em] text-[#f2e8d8] hover:text-[#e50920] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold uppercase tracking-[0.14em] text-[#101112] hover:text-[#e50920] transition-colors cursor-pointer"
                   >
                     <span>{t.services.viewExamples}</span>
                     <ArrowDownRight className="h-3.5 w-3.5" />
@@ -79,7 +79,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onFilterPortfo
                 ) : (
                   <a
                     href="#about"
-                    className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold uppercase tracking-[0.14em] text-[#f2e8d8] hover:text-[#e50920] transition-colors"
+                    className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold uppercase tracking-[0.14em] text-[#101112] hover:text-[#e50920] transition-colors"
                   >
                     <span>{t.services.viewManagement}</span>
                     <ArrowDownRight className="h-3.5 w-3.5" />
@@ -101,7 +101,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onFilterPortfo
         </div>
 
         {/* Bottom CTA Strip */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 bg-[#181B1C] text-[#f2e8d8] p-6 sm:p-8 border border-[#e50920]/50">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 bg-[#101112] text-[#f2e8d8] p-6 sm:p-8 border border-[#684638]">
           <div className="space-y-1">
             <div className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#e50920] font-semibold">
               {t.services.retainerEyebrow}

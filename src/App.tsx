@@ -187,33 +187,40 @@ function PortfolioApp() {
               <KineticScrollMarquee />
             </Suspense>
 
-            {/* 01. REELS & CRIATIVOS */}
+            {/* 01. SOBRE & GESTÃO (Right after Hero so visitors immediately see who Henrique Neto is) */}
             <TornPaperEdge fromColor="#0B0C0D" toColor="#f2e8d8" />
-            <DeferredSection id="reels" forceMount={forceAllSections} bgColor="#f2e8d8">
+            <DeferredSection id="about" forceMount={forceAllSections} bgColor="#f2e8d8">
+              <AboutSection />
+            </DeferredSection>
+
+            {/* 02. REELS & CRIATIVOS */}
+            <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
+            <DeferredSection id="reels" forceMount={forceAllSections} bgColor="#101112">
               <ReelsShowcaseSection
                 onSelectProject={setSelectedProject}
                 onFilterPortfolio={handleFilterPortfolio}
               />
             </DeferredSection>
 
-            {/* 02. SERVIÇOS */}
-            <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
-            <DeferredSection id="services" forceMount={forceAllSections} bgColor="#101112">
+            {/* 03. SERVIÇOS */}
+            <TornPaperEdge fromColor="#101112" toColor="#f2e8d8" />
+            <DeferredSection id="services" forceMount={forceAllSections} bgColor="#f2e8d8">
               <ServicesSection onFilterPortfolio={handleFilterPortfolio} />
             </DeferredSection>
 
-            {/* 03. IA PARA VÍDEO */}
+            {/* 04. CLONES DE IA & VÍDEO */}
+            <TornPaperEdge fromColor="#f2e8d8" toColor="#141617" flip />
             <DeferredSection id="ai-lab" forceMount={forceAllSections} bgColor="#141617">
               <AiLabSection />
             </DeferredSection>
 
-            {/* 04. DIRECT RESPONSE & VSLS */}
+            {/* 05. DIRECT RESPONSE & VSLS */}
             <TornPaperEdge fromColor="#141617" toColor="#f2e8d8" />
             <DeferredSection id="direct-response" forceMount={forceAllSections} bgColor="#f2e8d8">
               <DirectResponseSection onSelectProject={setSelectedProject} />
             </DeferredSection>
 
-            {/* 05. CURSOS E INFOPRODUTOS */}
+            {/* 06. CURSOS E INFOPRODUTOS */}
             <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
             <DeferredSection id="courses" forceMount={forceAllSections} bgColor="#101112">
               <CoursesSection
@@ -222,14 +229,7 @@ function PortfolioApp() {
               />
             </DeferredSection>
 
-            {/* 06. SOBRE & GESTÃO */}
-            <TornPaperEdge fromColor="#101112" toColor="#f2e8d8" />
-            <DeferredSection id="about" forceMount={forceAllSections} bgColor="#f2e8d8">
-              <AboutSection />
-            </DeferredSection>
-
             {/* 07. ARQUIVO DE TRABALHOS */}
-            <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
             <DeferredSection id="portfolio" forceMount={forceAllSections} bgColor="#101112">
               <VideoGallerySection
                 activeCategory={activeCategory}

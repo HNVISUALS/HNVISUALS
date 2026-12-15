@@ -12,15 +12,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onBeforeNavigate }) => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Ordered strictly to match the Reels-first architecture:
-  // Hero -> 01 Reels -> 02 Serviços -> 03 IA -> 04 Direct Response -> 05 Cursos -> 06 Sobre -> 07 Arquivo -> 09 Contato
+  // Ordered strictly to match page hierarchy:
+  // Hero -> 01 Sobre -> 02 Reels -> 03 Serviços -> 04 IA -> 05 Direct Response -> 06 Cursos -> 07 Arquivo -> 09 Contato
   const navItems = [
+    { id: 'about', label: t.nav.about },
     { id: 'reels', label: t.nav.reels },
     { id: 'services', label: t.nav.services },
     { id: 'ai-lab', label: t.nav.aiLab },
     { id: 'direct-response', label: t.nav.directResponse },
     { id: 'courses', label: t.nav.courses },
-    { id: 'about', label: t.nav.about },
     { id: 'portfolio', label: t.nav.portfolio },
     { id: 'contact', label: t.nav.contact },
   ];

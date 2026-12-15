@@ -243,7 +243,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     reelsShowcase: {
-      eyebrow: '01 // REELS & CRIATIVOS',
+      eyebrow: '02 // REELS & CRIATIVOS',
       titleStart: 'REELS E CRIATIVOS',
       titleAccent: 'EM VOLUME',
       subtitle:
@@ -252,7 +252,7 @@ export const translations: Record<Language, TranslationSchema> = {
       seeAllArchive: 'Ver no arquivo',
     },
     services: {
-      eyebrow: '02 // SERVIÇOS',
+      eyebrow: '03 // SERVIÇOS',
       titleStart: 'COMO POSSO',
       titleAccent: 'ATENDER SUA OPERAÇÃO',
       subtitle:
@@ -314,7 +314,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     aiLab: {
-      eyebrow: '03 // CLONES DE IA & VÍDEO',
+      eyebrow: '04 // CLONES DE IA & VÍDEO',
       titleStart: 'CLONES DE IA &',
       titleAccent: 'PRODUÇÃO AUDIOVISUAL',
       subtitle:
@@ -344,7 +344,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     directResponse: {
-      eyebrow: '04 // DIRECT RESPONSE & VSLS',
+      eyebrow: '05 // DIRECT RESPONSE & VSLS',
       titleStart: 'VSLS & CRIATIVOS',
       titleAccent: 'DE PERFORMANCE',
       subtitle:
@@ -379,7 +379,7 @@ export const translations: Record<Language, TranslationSchema> = {
       },
     },
     coursesSection: {
-      eyebrow: '05 // CURSOS E INFOPRODUTOS',
+      eyebrow: '06 // CURSOS E INFOPRODUTOS',
       titleStart: 'PRODUÇÃO EM VOLUME PARA',
       titleAccent: 'KIWIFY & HOTMART',
       subtitle:
@@ -402,7 +402,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     about: {
-      eyebrow: '06 // SOBRE & GESTÃO',
+      eyebrow: '01 // SOBRE & GESTÃO',
       titleStart: 'CRIATIVO, TÉCNICO',
       titleAccent: '& GESTÃO DE PIPELINE',
       photoRole: 'Editor de Vídeo · Motion Designer',
@@ -660,7 +660,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     reelsShowcase: {
-      eyebrow: '01 // REELS & CREATIVES',
+      eyebrow: '02 // REELS & CREATIVES',
       titleStart: 'REELS & CREATIVES',
       titleAccent: 'AT SCALE',
       subtitle:
@@ -669,7 +669,7 @@ export const translations: Record<Language, TranslationSchema> = {
       seeAllArchive: 'Browse in archive',
     },
     services: {
-      eyebrow: '02 // SERVICES',
+      eyebrow: '03 // SERVICES',
       titleStart: 'HOW I CAN SUPPORT',
       titleAccent: 'YOUR PRODUCTION',
       subtitle:
@@ -731,7 +731,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     aiLab: {
-      eyebrow: '03 // AI CLONES & VIDEO',
+      eyebrow: '04 // AI CLONES & VIDEO',
       titleStart: 'AI CLONES &',
       titleAccent: 'VIDEO PRODUCTION',
       subtitle:
@@ -761,7 +761,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     directResponse: {
-      eyebrow: '04 // DIRECT RESPONSE & VSLS',
+      eyebrow: '05 // DIRECT RESPONSE & VSLS',
       titleStart: 'VSLS & PERFORMANCE',
       titleAccent: 'AD CREATIVES',
       subtitle:
@@ -796,7 +796,7 @@ export const translations: Record<Language, TranslationSchema> = {
       },
     },
     coursesSection: {
-      eyebrow: '05 // COURSES & DIGITAL PRODUCTS',
+      eyebrow: '06 // COURSES & DIGITAL PRODUCTS',
       titleStart: 'HIGH-VOLUME EDITING FOR',
       titleAccent: 'KIWIFY & HOTMART',
       subtitle:
@@ -819,7 +819,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     about: {
-      eyebrow: '06 // ABOUT & MANAGEMENT',
+      eyebrow: '01 // ABOUT & MANAGEMENT',
       titleStart: 'CREATIVE, TECHNICAL',
       titleAccent: '& PIPELINE LEADERSHIP',
       photoRole: 'Video Editor · Motion Designer',

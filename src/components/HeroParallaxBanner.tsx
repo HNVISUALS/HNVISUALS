@@ -118,8 +118,35 @@ export const HeroParallaxBanner: React.FC<HeroParallaxBannerProps> = ({ children
     let currentX = 0;
     let currentY = 0;
     let isInteracting = false;
+    let isInView = true;
     let rafId = 0;
     const startTime = performance.now();
+
+    const startLoop = () => {
+      if (!rafId && isInView) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0]?.isIntersecting ?? true;
+        if (isInView) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(stage);
 
     const updateTargetFromPoint = (clientX: number, clientY: number) => {
       const rect = stage.getBoundingClientRect();
@@ -186,21 +213,26 @@ export const HeroParallaxBanner: React.FC<HeroParallaxBannerProps> = ({ children
         el.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${baseScale})`;
       }
 
-      rafId = window.requestAnimationFrame(tick);
+      if (isInView) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
     };
 
     stage.addEventListener('pointermove', handlePointerMove, { passive: true });
     stage.addEventListener('pointerleave', handlePointerLeave);
     stage.addEventListener('touchmove', handleTouchMove, { passive: true });
     stage.addEventListener('touchend', handleTouchEnd, { passive: true });
-    rafId = window.requestAnimationFrame(tick);
+    startLoop();
 
     return () => {
+      io.disconnect();
       stage.removeEventListener('pointermove', handlePointerMove);
       stage.removeEventListener('pointerleave', handlePointerLeave);
       stage.removeEventListener('touchmove', handleTouchMove);
       stage.removeEventListener('touchend', handleTouchEnd);
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
     };
   }, []);
 

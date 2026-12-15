@@ -104,7 +104,20 @@ export const AnimatedBezierTimeline: React.FC<{ dark?: boolean }> = ({ dark = tr
 
   useGSAP(
     () => {
-      gsap.fromTo(
+      const tl = gsap.timeline({
+        paused: true,
+        scrollTrigger: {
+          trigger: ref.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          onEnter: () => tl.play(),
+          onEnterBack: () => tl.play(),
+          onLeave: () => tl.pause(),
+          onLeaveBack: () => tl.pause(),
+        },
+      });
+
+      tl.fromTo(
         '.bezier-path-draw',
         { strokeDashoffset: 320 },
         {
@@ -113,17 +126,22 @@ export const AnimatedBezierTimeline: React.FC<{ dark?: boolean }> = ({ dark = tr
           repeat: -1,
           repeatDelay: 2.2,
           ease: 'power2.inOut',
-        }
+        },
+        0
       );
 
-      gsap.to('.eq-bar-pulse', {
-        scaleY: () => gsap.utils.random(0.25, 1.0),
-        duration: 0.38,
-        repeat: -1,
-        yoyo: true,
-        stagger: { each: 0.05, from: 'random' },
-        ease: 'sine.inOut',
-      });
+      tl.to(
+        '.eq-bar-pulse',
+        {
+          scaleY: () => gsap.utils.random(0.25, 1.0),
+          duration: 0.38,
+          repeat: -1,
+          yoyo: true,
+          stagger: { each: 0.05, from: 'random' },
+          ease: 'sine.inOut',
+        },
+        0
+      );
     },
     { scope: ref }
   );

@@ -3,7 +3,11 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onBeforeNavigate?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onBeforeNavigate }) => {
   const { lang, setLang, t } = useLanguage();
   const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,10 +39,13 @@ export const Navbar: React.FC = () => {
 
   const scrollTo = (id: string) => {
     setMenuOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    onBeforeNavigate?.();
+    window.requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
   };
 
   return (

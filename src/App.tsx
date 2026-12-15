@@ -1,40 +1,155 @@
-import { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { ReelsShowcaseSection } from './components/ReelsShowcaseSection';
-import { ServicesSection } from './components/ServicesSection';
-import { AiLabSection } from './components/AiLabSection';
-import { DirectResponseSection } from './components/DirectResponseSection';
-import { CoursesSection } from './components/CoursesSection';
-import { AboutSection } from './components/AboutSection';
-import { VideoGallerySection } from './components/VideoGallerySection';
-import { AnikoSection } from './components/AnikoSection';
-import { ContactFooter } from './components/ContactFooter';
-import { VideoModal } from './components/VideoModal';
-import { KineticScrollMarquee, TornPaperEdge } from './components/EditorialMotifs';
+import { TornPaperEdge } from './components/EditorialMotifs';
 import type { PortfolioCategory, VideoProject } from './data/portfolio';
 
+// Code-split every below-the-fold section so ONLY Navbar + Hero load on initial paint
+const KineticScrollMarquee = lazy(() =>
+  import('./components/EditorialMotifs').then((m) => ({ default: m.KineticScrollMarquee }))
+);
+const ReelsShowcaseSection = lazy(() =>
+  import('./components/ReelsShowcaseSection').then((m) => ({ default: m.ReelsShowcaseSection }))
+);
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
+);
+const AiLabSection = lazy(() =>
+  import('./components/AiLabSection').then((m) => ({ default: m.AiLabSection }))
+);
+const DirectResponseSection = lazy(() =>
+  import('./components/DirectResponseSection').then((m) => ({ default: m.DirectResponseSection }))
+);
+const CoursesSection = lazy(() =>
+  import('./components/CoursesSection').then((m) => ({ default: m.CoursesSection }))
+);
+const AboutSection = lazy(() =>
+  import('./components/AboutSection').then((m) => ({ default: m.AboutSection }))
+);
+const VideoGallerySection = lazy(() =>
+  import('./components/VideoGallerySection').then((m) => ({ default: m.VideoGallerySection }))
+);
+const AnikoSection = lazy(() =>
+  import('./components/AnikoSection').then((m) => ({ default: m.AnikoSection }))
+);
+const ContactFooter = lazy(() =>
+  import('./components/ContactFooter').then((m) => ({ default: m.ContactFooter }))
+);
+const VideoModal = lazy(() =>
+  import('./components/VideoModal').then((m) => ({ default: m.VideoModal }))
+);
+
 gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Progressive section loader:
+ * Keeps the DOM & network completely focused on the Hero on frame 1, then mounts
+ * each below-the-fold section as the user approaches it (or when unlocked globally).
+ */
+const DeferredSection: React.FC<{
+  id: string;
+  forceMount: boolean;
+  minHeight?: string;
+  bgColor?: string;
+  children: React.ReactNode;
+}> = ({ id, forceMount, minHeight = 'min-h-[320px]', bgColor = '#101112', children }) => {
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const shouldRender = mounted || forceMount;
+
+  useEffect(() => {
+    if (shouldRender) return;
+    const el = sentinelRef.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setMounted(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [shouldRender]);
+
+  if (!shouldRender) {
+    return (
+      <div
+        id={id}
+        ref={sentinelRef}
+        className={`w-full ${minHeight}`}
+        style={{ backgroundColor: bgColor }}
+      />
+    );
+  }
+
+  return (
+    <Suspense
+      fallback={
+        <div id={id} className={`w-full ${minHeight}`} style={{ backgroundColor: bgColor }} />
+      }
+    >
+      {children}
+    </Suspense>
+  );
+};
 
 function PortfolioApp() {
   const [selectedProject, setSelectedProject] = useState<VideoProject | null>(null);
   const [activeCategory, setActiveCategory] = useState<PortfolioCategory>('all');
+  const [restReady, setRestReady] = useState(false);
+  const [forceAllSections, setForceAllSections] = useState(false);
+
+  // Stage 1: Paint Hero immediately; Stage 2: unlock below-the-fold progressive loading once browser is idle
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => setRestReady(true), { timeout: 650 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setRestReady(true), 250);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Unlock all sections immediately if the user jumps via hash/nav
+  useEffect(() => {
+    const unlock = () => {
+      setRestReady(true);
+      setForceAllSections(true);
+    };
+    window.addEventListener('hashchange', unlock);
+    return () => window.removeEventListener('hashchange', unlock);
+  }, []);
 
   const handleFilterPortfolio = (category: PortfolioCategory) => {
+    setRestReady(true);
+    setForceAllSections(true);
     setActiveCategory(category);
-    const el = document.getElementById('portfolio');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    window.requestAnimationFrame(() => {
+      const el = document.getElementById('portfolio');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
   };
 
+  // Run Lenis smooth wheel ONLY on fine-pointer desktop devices; keep native smooth scroll on mobile/touch
   useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -56,59 +171,93 @@ function PortfolioApp() {
 
   return (
     <div className="relative min-h-screen bg-[#101112] text-[#f2e8d8]">
-      <div aria-hidden="true" className="film-grain-overlay pointer-events-none fixed inset-0 z-50" />
-
-      <Navbar />
+      <Navbar
+        onBeforeNavigate={() => {
+          setRestReady(true);
+          setForceAllSections(true);
+        }}
+      />
       <main>
-        {/* HERO: Above-the-fold identity + 6-layer interactive woodcut parallax */}
+        {/* HERO loads first and alone on frame 1 for instant responsiveness */}
         <HeroSection />
-        <KineticScrollMarquee />
 
-        {/* 01. REELS & CRIATIVOS (Flagship: Social, Commercial & Gastronomy highlights) */}
-        <TornPaperEdge fromColor="#0B0C0D" toColor="#f2e8d8" />
-        <ReelsShowcaseSection
-          onSelectProject={setSelectedProject}
-          onFilterPortfolio={handleFilterPortfolio}
-        />
+        {restReady && (
+          <>
+            <Suspense fallback={<div className="h-16 bg-[#0B0C0D]" />}>
+              <KineticScrollMarquee />
+            </Suspense>
 
-        {/* 02. SERVIÇOS (Reordered: Reels in volume first -> Motion -> AI -> Courses -> DR -> Management) */}
-        <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
-        <ServicesSection onFilterPortfolio={handleFilterPortfolio} />
+            {/* 01. REELS & CRIATIVOS */}
+            <TornPaperEdge fromColor="#0B0C0D" toColor="#f2e8d8" />
+            <DeferredSection id="reels" forceMount={forceAllSections} bgColor="#f2e8d8">
+              <ReelsShowcaseSection
+                onSelectProject={setSelectedProject}
+                onFilterPortfolio={handleFilterPortfolio}
+              />
+            </DeferredSection>
 
-        {/* 03. IA PARA VÍDEO (Avatar clip starting directly on presenter, zero drone B-roll) */}
-        <AiLabSection />
+            {/* 02. SERVIÇOS */}
+            <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
+            <DeferredSection id="services" forceMount={forceAllSections} bgColor="#101112">
+              <ServicesSection onFilterPortfolio={handleFilterPortfolio} />
+            </DeferredSection>
 
-        {/* 04. DIRECT RESPONSE & VSLS (Secondary specialty with 6 contextual mini-cases) */}
-        <TornPaperEdge fromColor="#141617" toColor="#f2e8d8" />
-        <DirectResponseSection onSelectProject={setSelectedProject} />
+            {/* 03. IA PARA VÍDEO */}
+            <DeferredSection id="ai-lab" forceMount={forceAllSections} bgColor="#141617">
+              <AiLabSection />
+            </DeferredSection>
 
-        {/* 05. CURSOS E INFOPRODUTOS (+100 courses edited for Kiwify & Hotmart) */}
-        <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
-        <CoursesSection
-          onSelectProject={setSelectedProject}
-          onFilterPortfolio={handleFilterPortfolio}
-        />
+            {/* 04. DIRECT RESPONSE & VSLS */}
+            <TornPaperEdge fromColor="#141617" toColor="#f2e8d8" />
+            <DeferredSection id="direct-response" forceMount={forceAllSections} bgColor="#f2e8d8">
+              <DirectResponseSection onSelectProject={setSelectedProject} />
+            </DeferredSection>
 
-        {/* 06. SOBRE & GESTÃO */}
-        <TornPaperEdge fromColor="#101112" toColor="#f2e8d8" />
-        <AboutSection />
+            {/* 05. CURSOS E INFOPRODUTOS */}
+            <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
+            <DeferredSection id="courses" forceMount={forceAllSections} bgColor="#101112">
+              <CoursesSection
+                onSelectProject={setSelectedProject}
+                onFilterPortfolio={handleFilterPortfolio}
+              />
+            </DeferredSection>
 
-        {/* 07. ARQUIVO DE TRABALHOS (Social/Commercial/Gastronomy first) */}
-        <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
-        <VideoGallerySection
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
-          onSelectProject={setSelectedProject}
-        />
+            {/* 06. SOBRE & GESTÃO */}
+            <TornPaperEdge fromColor="#101112" toColor="#f2e8d8" />
+            <DeferredSection id="about" forceMount={forceAllSections} bgColor="#f2e8d8">
+              <AboutSection />
+            </DeferredSection>
 
-        {/* 08. ANIKO (Compact original animation break before Contact) */}
-        <TornPaperEdge fromColor="#101112" toColor="#F7F9FC" />
-        <AnikoSection onSelectProject={setSelectedProject} />
-        <TornPaperEdge fromColor="#F7F9FC" toColor="#0C0D0E" flip />
+            {/* 07. ARQUIVO DE TRABALHOS */}
+            <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
+            <DeferredSection id="portfolio" forceMount={forceAllSections} bgColor="#101112">
+              <VideoGallerySection
+                activeCategory={activeCategory}
+                onCategoryChange={setActiveCategory}
+                onSelectProject={setSelectedProject}
+              />
+            </DeferredSection>
+
+            {/* 08. ANIKO */}
+            <TornPaperEdge fromColor="#101112" toColor="#F7F9FC" />
+            <DeferredSection id="aniko" forceMount={forceAllSections} bgColor="#F7F9FC">
+              <AnikoSection onSelectProject={setSelectedProject} />
+            </DeferredSection>
+            <TornPaperEdge fromColor="#F7F9FC" toColor="#0C0D0E" flip />
+
+            {/* 09. CONTATO */}
+            <DeferredSection id="contact" forceMount={forceAllSections} bgColor="#0C0D0E">
+              <ContactFooter />
+            </DeferredSection>
+          </>
+        )}
       </main>
-      {/* 09. CONTATO */}
-      <ContactFooter />
-      <VideoModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <VideoModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

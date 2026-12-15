@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ArrowDownRight, MessageCircle, Globe } from 'lucide-react';
@@ -19,6 +19,26 @@ export const HeroSection: React.FC = () => {
   const { t } = useLanguage();
   const containerRef = useRef<HTMLElement>(null);
   const monitorRef = useRef<HTMLDivElement>(null);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  // Only play the secondary viewfinder video while visible so it never competes with first paint or burns CPU off-screen
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -136,12 +156,13 @@ export const HeroSection: React.FC = () => {
 
               <div className="relative w-full h-full bg-[#101112] overflow-hidden border border-[#f2e8d8]/10">
                 <video
+                  ref={heroVideoRef}
                   src={MEDIA_ASSETS.heroVideo}
                   poster={MEDIA_ASSETS.heroPoster}
-                  autoPlay
                   loop
                   muted
                   playsInline
+                  preload="none"
                   className="w-full h-full object-cover"
                 />
               </div>

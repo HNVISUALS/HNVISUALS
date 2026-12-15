@@ -239,40 +239,6 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     },
   },
   {
-    id: 'vsl-nova-full',
-    title: {
-      pt: 'VSL Página de Vendas — Oferta Digital',
-      en: 'Sales Page VSL — Digital Offer',
-    },
-    clientOrProject: 'Direct Response · VSL',
-    category: 'vsl',
-    aspect: '16:9',
-    duration: '02:11',
-    resolution: '1920×1080',
-    videoSrc: '/media/vsl/vsl-nova-full.mp4',
-    posterSrc: '/media/thumbnails/vsl-nova-full.webp',
-    description: {
-      pt: 'VSL estruturada para página de vendas com ritmo contínuo e reforço visual de argumentos.',
-      en: 'Structured sales-page VSL built with continuous pacing and visual argument reinforcement.',
-    },
-    role: { pt: 'Edição de VSL', en: 'VSL Video Editing' },
-    tools: ['Premiere Pro', 'After Effects'],
-    directResponse: true,
-    caseStudy: {
-      nicheOrOffer: { pt: 'Infoproduto · Página de Vendas', en: 'Digital Product · Sales Page' },
-      deliverable: { pt: 'VSL estruturada widescreen (02:11)', en: 'Structured widescreen VSL (02:11)' },
-      objective: {
-        pt: 'Manter fluidez e clareza na apresentação de argumentos comerciais em página de vendas.',
-        en: 'Maintain smooth pacing and clarity while presenting commercial arguments on a sales page.',
-      },
-      editingDecision: {
-        pt: 'Ritmo contínuo sem pausas mortas, reforço gráfico em transições de bloco e hierarquia limpa de texto em tela.',
-        en: 'Continuous dead-air-free pacing, graphic reinforcement at section turns, and clean on-screen text hierarchy.',
-      },
-      result: '[INSERIR RESULTADO: views, vendas, ROAS, CTR ou retenção]',
-    },
-  },
-  {
     id: 'ia-analytics',
     title: {
       pt: 'VSL Vertical — Startup de Dados & IA',
@@ -361,6 +327,20 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     },
     role: { pt: 'Edição Vertical & Legendas', en: 'Vertical Editing & Subtitles' },
     tools: ['Premiere Pro'],
+    directResponse: true,
+    caseStudy: {
+      nicheOrOffer: { pt: 'Direct Response · Oferta Mobile 9:16', en: 'Direct Response · 9:16 Mobile Offer' },
+      deliverable: { pt: 'VSL vertical para feed e anúncios (00:37)', en: 'Vertical VSL for feed & ads (00:37)' },
+      objective: {
+        pt: 'Capturar atenção nos primeiros segundos no celular e apresentar a oferta de forma direta.',
+        en: 'Capture mobile attention in the opening seconds and deliver the offer concisely.',
+      },
+      editingDecision: {
+        pt: 'Cortes ágeis sem pausas, legendagem dinâmica destacada e enquadramento vertical 9:16 otimizado para tela cheia.',
+        en: 'Tight jump cuts, high-contrast dynamic captions, and full-screen 9:16 vertical framing.',
+      },
+      result: '[INSERIR RESULTADO: views, vendas, ROAS, CTR ou retenção]',
+    },
   },
 
   // === COMMERCIAL & PERFORMANCE ADS ===

@@ -375,7 +375,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     coursesSection: {
       eyebrow: '05 // CURSOS E INFOPRODUTOS',
-      titleStart: 'PRODUÇÃO EM ESCALA PARA',
+      titleStart: 'PRODUÇÃO EM VOLUME PARA',
       titleAccent: 'KIWIFY & HOTMART',
       subtitle:
         'Experiência prática na edição de cursos online, masterclasses e materiais educacionais com ritmo didático, grafismos explicativos e padronização visual de ponta a ponta.',
@@ -407,7 +407,7 @@ export const translations: Record<Language, TranslationSchema> = {
       bioP2:
         'Executa diretamente demandas de maior complexidade — reels para múltiplas contas, animações, VSLs, correção de cor, avatares com IA e projetos com múltiplas rodadas de refinamento.',
       bioP3:
-        'Na gestão de produção, orienta editores, padroniza a qualidade técnica e visual das entregas e organiza pipelines para manter previsibilidade em escala.',
+        'Na gestão de produção, orienta editores, padroniza a qualidade técnica e visual das entregas e organiza pipelines para manter previsibilidade em alto volume.',
       formationsTitle: 'Formação Técnica',
       formations: [
         'Layer Lemonade — Motion Design Avançado',
@@ -418,7 +418,7 @@ export const translations: Record<Language, TranslationSchema> = {
       leadershipTitle: 'Edição Avançada · Motion Design · Supervisão de Pós-Produção',
       leadershipBlocks: [
         {
-          tag: 'ESCALA',
+          tag: 'ALTO VOLUME',
           title: 'Produção em Alto Volume',
           points: [
             'Atendimento recorrente de múltiplas contas em reels e criativos.',
@@ -493,8 +493,8 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
       jobs: [
         {
-          id: 'escala',
-          company: 'Grupo Escala de Milhões',
+          id: 'producao-audiovisual',
+          company: 'Operação de Infoprodutos & Educação Digital',
           role: 'Gerente de Produção de Vídeo',
           period: 'Início em 09/2024',
           responsibilities: [
@@ -907,8 +907,8 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
       jobs: [
         {
-          id: 'escala',
-          company: 'Grupo Escala de Milhões',
+          id: 'producao-audiovisual',
+          company: 'Digital Education & Infoproducts Operation',
           role: 'Video Production Manager',
           period: 'Started 09/2024',
           responsibilities: [

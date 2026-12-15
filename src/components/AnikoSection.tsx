@@ -1,5 +1,5 @@
-import React from 'react';
-import { Heart, Play, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { Heart, Play, ChevronDown, ChevronUp } from 'lucide-react';
 import {
   ANIKO_EPISODES,
   MEDIA_ASSETS,
@@ -12,20 +12,20 @@ interface AnikoSectionProps {
   onSelectProject: (project: VideoProject) => void;
 }
 
-const PILL_STYLES = [
-  'bg-[#DBEAFE] text-[#1E40AF]',
-  'bg-[#FEF3C7] text-[#92400E]',
-  'bg-[#D1FAE5] text-[#065F46]',
-  'bg-[#FCE7F3] text-[#9D174D]',
-];
-
+/**
+ * 07 // ANIKO (Compact Original Project Section right before Contact)
+ * Keeps all 8 episodes accessible without interrupting the main commercial/hiring flow.
+ */
 export const AnikoSection: React.FC<AnikoSectionProps> = ({ onSelectProject }) => {
   const { lang, t } = useLanguage();
+  const [expanded, setExpanded] = useState(false);
+
+  const visibleEpisodes = expanded ? ANIKO_EPISODES : ANIKO_EPISODES.slice(0, 4);
 
   const openEpisode = (ep: (typeof ANIKO_EPISODES)[number]) => {
     onSelectProject({
       id: ep.id,
-      title: getText(ep.title, lang),
+      title: ep.title,
       clientOrProject: 'ANIKO',
       category: 'original',
       aspect: '9:16',
@@ -48,87 +48,85 @@ export const AnikoSection: React.FC<AnikoSectionProps> = ({ onSelectProject }) =
   return (
     <section
       id="aniko"
-      className="relative border-t border-white/10 bg-[#F7F9FC] text-[#14213D] py-20 sm:py-28"
+      className="relative bg-[#F7F9FC] text-[#14213D] py-14 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
-          <div className="lg:col-span-7 space-y-4">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-3">
               <img
                 src={MEDIA_ASSETS.anikoLogo}
                 alt="ANIKO Logo"
-                className="h-12 w-12 rounded-xl object-cover border border-[#CBD5E1] shadow-sm"
+                loading="lazy"
+                width={44}
+                height={44}
+                className="h-11 w-11 rounded-xl object-cover border border-[#CBD5E1] shadow-sm"
               />
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#2563EB]/10 px-4 py-1.5 font-mono-tech text-xs font-semibold tracking-[0.14em] text-[#2563EB]">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#2563EB]/10 px-3.5 py-1 font-mono-tech text-[11px] font-semibold tracking-[0.14em] text-[#2563EB]">
                 <Heart className="h-3.5 w-3.5 fill-current" />
                 <span>{t.aniko.eyebrow}</span>
               </span>
             </div>
 
-            <h2 className="font-display text-5xl sm:text-6xl font-bold uppercase tracking-tight text-[#0F172A]">
-              {t.aniko.titleLine1}
-              <br />
-              <span className="text-[#2563EB]">{t.aniko.titleLine2}</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#0F172A]">
+              {t.aniko.titleLine1}{' '}
+              <span className="text-[#2563EB]">— {t.aniko.titleLine2}</span>
             </h2>
 
-            <p className="max-w-2xl text-base text-[#334155] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
               {t.aniko.description}
             </p>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-            {t.aniko.pills.map((label, idx) => (
-              <div
-                key={label}
-                className={`rounded-2xl p-4 font-semibold text-sm flex items-center gap-2 ${PILL_STYLES[idx % PILL_STYLES.length]}`}
-              >
-                <Sparkles className="h-4 w-4 shrink-0" />
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="self-start lg:self-end inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-2.5 font-mono-tech text-xs font-semibold text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
+          >
+            <span>{expanded ? t.aniko.showLess : t.aniko.showAll}</span>
+            {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </button>
         </div>
 
-        {/* All 8 Real ANIKO Episodes — Clean 4x2 Vertical Grid Preserving Full Characters */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
-          {ANIKO_EPISODES.map((ep) => {
-            return (
-              <article
-                key={ep.id}
-                onClick={() => openEpisode(ep)}
-                className="group rounded-2xl border border-[#CBD5E1] bg-white shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden cursor-pointer flex flex-col"
-              >
-                <div className="relative aspect-[9/16] bg-[#0F172A] overflow-hidden">
-                  <img
-                    src={ep.posterSrc}
-                    alt={getText(ep.title, lang)}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center bg-[#0F172A]/25 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-3.5 py-2 font-mono-tech text-[11px] font-bold text-[#0F172A] shadow-md">
-                      <Play className="h-3.5 w-3.5 fill-current" />
-                      {t.aniko.watchEpisode}
-                    </span>
-                  </div>
-                  <span className="absolute bottom-2.5 right-2.5 rounded-full bg-white/95 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[#0F172A]">
-                    {ep.duration}
+        {/* Compact 4-column vertical grid (4 shown initially, expandable to all 8) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {visibleEpisodes.map((ep) => (
+            <article
+              key={ep.id}
+              onClick={() => openEpisode(ep)}
+              className="group rounded-xl border border-[#CBD5E1] bg-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 overflow-hidden cursor-pointer flex flex-col"
+            >
+              <div className="relative aspect-[9/16] bg-[#0F172A] overflow-hidden">
+                <img
+                  src={ep.posterSrc}
+                  alt={getText(ep.title, lang)}
+                  loading="lazy"
+                  decoding="async"
+                  width={360}
+                  height={640}
+                  className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 flex items-center justify-center bg-[#0F172A]/25 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-3 py-1.5 font-mono-tech text-[10px] font-bold text-[#0F172A] shadow-md">
+                    <Play className="h-3 w-3 fill-current" />
+                    {t.aniko.watchEpisode}
                   </span>
                 </div>
+                <span className="absolute bottom-2 right-2 rounded-full bg-white/95 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[#0F172A]">
+                  {ep.duration}
+                </span>
+              </div>
 
-                <div className="p-3.5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#2563EB]">
-                      {getText(ep.theme, lang)}
-                    </span>
-                    <h3 className="mt-1 font-display text-base font-bold text-[#0F172A] leading-snug">
-                      {getText(ep.title, lang)}
-                    </h3>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+              <div className="p-3">
+                <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#2563EB]">
+                  {getText(ep.theme, lang)}
+                </span>
+                <h3 className="mt-0.5 font-display text-sm sm:text-base font-bold text-[#0F172A] leading-snug">
+                  {getText(ep.title, lang)}
+                </h3>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

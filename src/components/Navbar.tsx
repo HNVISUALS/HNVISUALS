@@ -8,12 +8,15 @@ export const Navbar: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Ordered strictly to match the new page hierarchy:
+  // Hero -> Direct Response -> IA -> Serviços -> Cursos -> Sobre & Gestão -> Arquivo -> ANIKO -> Contato
   const navItems = [
-    { id: 'portfolio', label: t.nav.portfolio },
     { id: 'direct-response', label: t.nav.directResponse },
     { id: 'ai-lab', label: t.nav.aiLab },
-    { id: 'aniko', label: t.nav.aniko },
+    { id: 'services', label: t.nav.services },
+    { id: 'courses', label: t.nav.courses },
     { id: 'about', label: t.nav.about },
+    { id: 'portfolio', label: t.nav.portfolio },
     { id: 'contact', label: t.nav.contact },
   ];
 
@@ -39,9 +42,8 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 border-b border-[#CFC5B4]/15 bg-[#101112]/90 backdrop-blur-md">
+      <header className="fixed top-0 left-0 right-0 z-[60] border-b border-[#f2e8d8]/15 bg-[#101112]/92 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-8">
-          {/* Official Brand Logo (H.N Visual — Proportions & Clear Space Preserved) */}
           <a
             href="#home"
             onClick={(e) => {
@@ -54,18 +56,18 @@ export const Navbar: React.FC = () => {
             <img
               src="/images/brand/hn-visuals-logo.png"
               alt="H.N Visual — Edição e Motion"
-              className="h-10 sm:h-11 w-auto object-contain"
+              className="h-9 sm:h-11 w-auto object-contain"
             />
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+          <nav className="hidden xl:flex items-center gap-5" aria-label="Main navigation">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => scrollTo(item.id)}
-                className="font-mono-tech text-[11px] uppercase tracking-[0.15em] text-[#CFC5B4]/85 hover:text-[#E8E5DC] chromatic-hover transition-colors cursor-pointer"
+                className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#dfd2be] hover:text-[#f2e8d8] chromatic-hover transition-colors cursor-pointer"
               >
                 {item.label}
               </button>
@@ -77,7 +79,7 @@ export const Navbar: React.FC = () => {
             <div
               role="group"
               aria-label="Language switcher"
-              className="flex items-center border border-[#684638]/70 bg-[#252A2B]/60 p-0.5 font-mono-tech text-[10px] sm:text-[11px]"
+              className="flex items-center border border-[#684638]/80 bg-[#1d2021] p-0.5 font-mono-tech text-[10px] sm:text-[11px]"
             >
               <button
                 type="button"
@@ -85,21 +87,21 @@ export const Navbar: React.FC = () => {
                 aria-pressed={lang === 'pt'}
                 className={`px-2 sm:px-2.5 py-1 transition-colors cursor-pointer ${
                   lang === 'pt'
-                    ? 'bg-[#176B70] text-[#E8E5DC] font-semibold'
-                    : 'text-[#CFC5B4]/75 hover:text-[#E8E5DC]'
+                    ? 'bg-[#e50920] text-[#f2e8d8] font-semibold'
+                    : 'text-[#dfd2be] hover:text-[#f2e8d8]'
                 }`}
               >
                 PT
               </button>
-              <span className="text-[#CFC5B4]/25 px-0.5">|</span>
+              <span className="text-[#f2e8d8]/25 px-0.5">|</span>
               <button
                 type="button"
                 onClick={() => setLang('en')}
                 aria-pressed={lang === 'en'}
                 className={`px-2 sm:px-2.5 py-1 transition-colors cursor-pointer ${
                   lang === 'en'
-                    ? 'bg-[#176B70] text-[#E8E5DC] font-semibold'
-                    : 'text-[#CFC5B4]/75 hover:text-[#E8E5DC]'
+                    ? 'bg-[#e50920] text-[#f2e8d8] font-semibold'
+                    : 'text-[#dfd2be] hover:text-[#f2e8d8]'
                 }`}
               >
                 EN
@@ -110,18 +112,18 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? t.nav.closeMenu : t.nav.menu}
-              className="lg:hidden flex items-center gap-1.5 border border-[#684638]/70 bg-[#252A2B]/80 px-2.5 py-1.5 font-mono-tech text-xs text-[#E8E5DC] hover:border-[#176B70] transition-colors cursor-pointer"
+              className="xl:hidden flex items-center gap-1.5 border border-[#684638]/80 bg-[#1d2021] px-2.5 py-1.5 font-mono-tech text-xs text-[#f2e8d8] hover:border-[#e50920] transition-colors cursor-pointer"
             >
-              {menuOpen ? <X className="h-4 w-4 text-[#B9474B]" /> : <Menu className="h-4 w-4" />}
+              {menuOpen ? <X className="h-4 w-4 text-[#e50920]" /> : <Menu className="h-4 w-4" />}
               <span className="hidden sm:inline">{t.nav.menu}</span>
             </button>
           </div>
         </div>
 
-        {/* Petroleum Green → Araripe Red Playhead Progress Bar */}
-        <div className="h-[2px] w-full bg-[#252A2B]">
+        {/* Brand Red Playhead Progress Bar */}
+        <div className="h-[2px] w-full bg-[#1d2021]">
           <div
-            className="h-full bg-gradient-to-r from-[#176B70] to-[#B9474B] transition-all duration-75"
+            className="h-full bg-[#e50920] transition-all duration-75"
             style={{ width: `${scrollProgress * 100}%` }}
           />
         </div>
@@ -134,9 +136,9 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-30 flex flex-col justify-center bg-[#101112] px-8 pt-20 lg:hidden"
+            className="fixed inset-0 z-[55] flex flex-col justify-center bg-[#101112] px-6 sm:px-8 pt-20 pb-8 overflow-y-auto xl:hidden"
           >
-            <div className="space-y-4">
+            <div className="space-y-3.5 max-w-md mx-auto w-full">
               {navItems.map((item, idx) => (
                 <button
                   key={item.id}
@@ -144,10 +146,10 @@ export const Navbar: React.FC = () => {
                   onClick={() => scrollTo(item.id)}
                   className="flex w-full items-baseline justify-between border-b border-[#684638]/40 pb-3 text-left group cursor-pointer"
                 >
-                  <span className="font-display text-3xl font-bold tracking-wide text-[#E8E5DC] group-hover:text-[#B9474B] transition-colors">
+                  <span className="font-display text-2xl sm:text-3xl font-bold tracking-wide text-[#f2e8d8] group-hover:text-[#e50920] transition-colors">
                     {item.label}
                   </span>
-                  <span className="font-mono-tech text-xs text-[#176B70]">0{idx + 1}</span>
+                  <span className="font-mono-tech text-xs text-[#e50920]">0{idx + 1}</span>
                 </button>
               ))}
             </div>

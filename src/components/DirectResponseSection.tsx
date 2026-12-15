@@ -18,10 +18,9 @@ interface DirectResponseSectionProps {
 }
 
 /**
- * AGED PAPER EDITORIAL MAGAZINE SPREAD (#E8E5DC surface + #101112 Charcoal Ink)
- * Breaks visual monotony with an asymmetric 2-tier editorial layout:
- * - Oversized lead case + stacked editorial index on the right
- * - Horizontal contact-sheet strip for remaining cases
+ * 01 // DIRECT RESPONSE & PERFORMANCE CREATIVES
+ * Cream Paper Editorial Spread (#f2e8d8 + #101112 Ink + #e50920 Brand Red)
+ * Balanced 2-column grid of structured mini-cases (zero orphan cards).
  */
 export const DirectResponseSection: React.FC<DirectResponseSectionProps> = ({
   onSelectProject,
@@ -29,24 +28,21 @@ export const DirectResponseSection: React.FC<DirectResponseSectionProps> = ({
   const { lang, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const drProjects = VIDEO_PROJECTS.filter((p) => p.directResponse);
-  const leadCase = drProjects[0];
-  const secondaryCases = drProjects.slice(1, 5);
-  const stripCases = drProjects.slice(5);
 
   useGSAP(
     () => {
       gsap.fromTo(
         '.dr-editorial-reveal',
-        { y: 24, opacity: 0 },
+        { y: 20, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.08,
+          duration: 0.65,
+          stagger: 0.06,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 78%',
+            start: 'top 80%',
             once: true,
           },
         }
@@ -59,162 +55,147 @@ export const DirectResponseSection: React.FC<DirectResponseSectionProps> = ({
     <section
       id="direct-response"
       ref={sectionRef}
-      className="relative bg-[#E8E5DC] text-[#101112] py-20 sm:py-28 overflow-hidden"
+      className="relative bg-[#f2e8d8] text-[#101112] py-20 sm:py-28 overflow-hidden"
     >
-      {/* Floating Parallax Woodcut Clapperboard + Filmstrip Craft Detail */}
       <ScrollParallaxEmblem
         src="/assets/hn-visuals/audiovisual/cinema-clapperboard-woodcut.png"
-        speed={34}
-        rotate={14}
-        className="hidden xl:block absolute -right-10 top-10 w-52 opacity-90 drop-shadow-xl"
+        speed={30}
+        rotate={12}
+        className="hidden xl:block absolute -right-10 top-10 w-48 opacity-85 drop-shadow-xl"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 space-y-14">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
         {/* Editorial Magazine Masthead */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b-2 border-[#101112] pb-8">
           <div className="lg:col-span-7 space-y-4">
             <InkStampBadge variant="red">{t.directResponse.eyebrow}</InkStampBadge>
-            <h2 className="font-display text-4xl sm:text-6xl xl:text-[4.25rem] font-black leading-[0.92] tracking-tight text-[#101112]">
+            <h2 className="font-display text-4xl sm:text-5xl xl:text-6xl font-black leading-[0.94] tracking-tight text-[#101112]">
               {t.directResponse.titleStart}
               <br />
-              <span className="italic text-[#176B70]">{t.directResponse.titleAccent}</span>
+              <span className="italic text-[#e50920]">{t.directResponse.titleAccent}</span>
             </h2>
           </div>
 
           <div className="lg:col-span-5 space-y-3">
-            <p className="text-sm sm:text-base text-[#252A2B] leading-relaxed font-medium">
+            <p className="text-sm sm:text-base text-[#1d2021] leading-relaxed font-medium">
               {t.directResponse.subtitle}
             </p>
-            <p className="flex items-start gap-2 text-xs text-[#684638] border-l-2 border-[#B9474B] pl-3">
-              <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#B9474B]" />
+            <p className="flex items-start gap-2 text-xs text-[#684638] border-l-2 border-[#e50920] pl-3">
+              <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#e50920]" />
               <span>{t.directResponse.disclaimer}</span>
             </p>
           </div>
         </div>
 
-        {/* Motion-Designer Bezier Keyframe & Audio Sync Strip */}
         <AnimatedBezierTimeline dark={false} />
 
-        {/* Editorial Capabilities Strip (Clean Ink Rules, No Generic Cards) */}
+        {/* 4 Core Direct Response Capabilities */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-b border-dashed border-[#684638]/60 pb-10">
           {t.directResponse.capabilities.map((cap, idx) => (
             <div key={cap.title} className="dr-editorial-reveal space-y-2">
-              <div className="font-mono-tech text-xs font-bold text-[#B9474B]">0{idx + 1} //</div>
+              <div className="font-mono-tech text-xs font-bold text-[#e50920]">0{idx + 1} //</div>
               <h3 className="font-display text-2xl font-bold text-[#101112] leading-tight">
                 {cap.title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#252A2B]/85 leading-relaxed">{cap.desc}</p>
+              <p className="text-xs sm:text-sm text-[#1d2021]/90 leading-relaxed">{cap.desc}</p>
             </div>
           ))}
         </div>
 
-        {/* Asymmetric Editorial Spread: Lead Case (7 cols) + Editorial Index (5 cols) */}
-        {leadCase && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <article
-              onClick={() => onSelectProject(leadCase)}
-              className="dr-editorial-reveal lg:col-span-7 group cursor-pointer"
-            >
-              <div className="relative aspect-video overflow-hidden bg-[#101112] border-2 border-[#101112] shadow-[8px_8px_0px_#684638]">
-                <img
-                  src={leadCase.posterSrc}
-                  alt={leadCase.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 flex items-center justify-center bg-[#101112]/25 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="flex items-center gap-2 bg-[#B9474B] px-5 py-3 font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#E8E5DC]">
-                    <Play className="h-4 w-4 fill-current" />
-                    {t.directResponse.watchCase}
-                  </span>
-                </div>
-                <span className="absolute top-3 left-3 bg-[#101112] px-2.5 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#E8E5DC]">
-                  FEATURED CASE · {leadCase.duration}
-                </span>
-              </div>
+        {/* Balanced 2-Column Mini-Cases Grid (6 cases -> 3 full rows, zero orphan card) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+          {drProjects.map((project, idx) => {
+            const cs = project.caseStudy;
+            const hasFilledResult =
+              cs?.result && !cs.result.trim().startsWith('[INSERIR');
 
-              <div className="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <div className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#176B70] font-semibold">
-                    {leadCase.clientOrProject}
-                  </div>
-                  <h3 className="mt-1 font-display text-3xl font-extrabold text-[#101112] group-hover:text-[#B9474B] transition-colors">
-                    {leadCase.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-[#252A2B]/85 max-w-xl">
-                    {getText(leadCase.description, lang)}
-                  </p>
-                </div>
-                <span className="shrink-0 font-mono-tech text-xs font-semibold text-[#B9474B] flex items-center gap-1">
-                  {t.directResponse.watchCase}
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </div>
-            </article>
-
-            {/* Stacked Editorial Index List */}
-            <div className="lg:col-span-5 divide-y divide-[#684638]/40 border-y-2 border-[#101112]">
-              {secondaryCases.map((project, idx) => (
-                <article
-                  key={project.id}
-                  onClick={() => onSelectProject(project)}
-                  className="dr-editorial-reveal group flex items-center gap-4 py-4 hover:bg-[#CFC5B4]/45 px-2 transition-colors cursor-pointer"
-                >
-                  <div className="relative w-28 sm:w-32 aspect-video shrink-0 overflow-hidden bg-[#101112] border border-[#101112]">
-                    <img
-                      src={project.posterSrc}
-                      alt={project.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#176B70] font-semibold">
-                      0{idx + 2} · {project.duration}
-                    </div>
-                    <h4 className="font-display text-lg font-bold text-[#101112] group-hover:text-[#B9474B] transition-colors truncate">
-                      {project.title}
-                    </h4>
-                    <p className="text-xs text-[#252A2B]/80 line-clamp-1">
-                      {getText(project.role, lang)}
-                    </p>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#684638] group-hover:text-[#B9474B]" />
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Remaining Cases Strip */}
-        {stripCases.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
-            {stripCases.map((project) => (
+            return (
               <article
                 key={project.id}
                 onClick={() => onSelectProject(project)}
-                className="group flex items-center gap-3.5 border border-[#101112]/25 bg-[#CFC5B4]/35 p-3 hover:border-[#B9474B] transition-colors cursor-pointer"
+                className="dr-editorial-reveal group flex flex-col border-2 border-[#101112] bg-[#f8f2e8] shadow-[6px_6px_0px_#101112] hover:shadow-[6px_6px_0px_#e50920] transition-shadow cursor-pointer overflow-hidden"
               >
-                <div className="w-24 aspect-video shrink-0 overflow-hidden bg-[#101112]">
+                {/* Fixed 16:9 Poster Container */}
+                <div className="relative aspect-video w-full overflow-hidden bg-[#101112] border-b-2 border-[#101112]">
                   <img
                     src={project.posterSrc}
-                    alt={project.title}
+                    alt={getText(project.title, lang)}
                     loading="lazy"
-                    className="h-full w-full object-cover group-hover:scale-105 transition-transform"
+                    decoding="async"
+                    width={640}
+                    height={360}
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                </div>
-                <div className="min-w-0">
-                  <div className="font-mono-tech text-[10px] text-[#176B70] font-semibold">
-                    {project.duration}
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#101112]/30 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="flex items-center gap-2 bg-[#e50920] px-4 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#f2e8d8]">
+                      <Play className="h-4 w-4 fill-current" />
+                      {t.directResponse.watchCase}
+                    </span>
                   </div>
-                  <h4 className="font-display text-base font-bold text-[#101112] truncate group-hover:text-[#B9474B]">
-                    {project.title}
-                  </h4>
+                  <span className="absolute top-3 left-3 bg-[#101112]/90 px-2.5 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#f2e8d8]">
+                    CASE 0{idx + 1} · {project.duration}
+                  </span>
+                </div>
+
+                {/* Structured Mini-Case Context */}
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 space-y-4">
+                  <div className="space-y-2.5">
+                    <div className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#e50920] font-bold">
+                      {cs ? getText(cs.nicheOrOffer, lang) : project.clientOrProject}
+                    </div>
+                    <h3 className="font-display text-2xl sm:text-[1.65rem] font-extrabold text-[#101112] group-hover:text-[#e50920] transition-colors leading-tight">
+                      {getText(project.title, lang)}
+                    </h3>
+
+                    {cs && (
+                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 pt-2 text-xs text-[#1d2021]">
+                        <div>
+                          <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#684638] font-bold">
+                            {t.directResponse.caseLabels.role}
+                          </dt>
+                          <dd className="mt-0.5 font-medium">{getText(project.role, lang)}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#684638] font-bold">
+                            {t.directResponse.caseLabels.deliverable}
+                          </dt>
+                          <dd className="mt-0.5 font-medium">{getText(cs.deliverable, lang)}</dd>
+                        </div>
+                        <div className="sm:col-span-2">
+                          <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#684638] font-bold">
+                            {t.directResponse.caseLabels.objective}
+                          </dt>
+                          <dd className="mt-0.5">{getText(cs.objective, lang)}</dd>
+                        </div>
+                        <div className="sm:col-span-2 border-l-2 border-[#e50920] pl-2.5">
+                          <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#e50920] font-bold">
+                            {t.directResponse.caseLabels.editingDecision}
+                          </dt>
+                          <dd className="mt-0.5">{getText(cs.editingDecision, lang)}</dd>
+                        </div>
+                      </dl>
+                    )}
+
+                    {hasFilledResult && (
+                      <div className="mt-2 bg-[#101112] px-3 py-2 font-mono-tech text-[11px] text-[#f2e8d8]">
+                        <strong className="text-[#e50920]">{t.directResponse.caseLabels.result}: </strong>
+                        {cs?.result}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-dashed border-[#684638]/50 pt-3 font-mono-tech text-[11px] font-semibold">
+                    <span className="text-[#684638]">{project.tools.join(' · ')}</span>
+                    <span className="inline-flex items-center gap-1 text-[#e50920]">
+                      {t.directResponse.watchCase}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
                 </div>
               </article>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

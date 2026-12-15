@@ -6,19 +6,30 @@ import { LanguageProvider } from './i18n/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DirectResponseSection } from './components/DirectResponseSection';
-import { VideoGallerySection } from './components/VideoGallerySection';
 import { AiLabSection } from './components/AiLabSection';
-import { AnikoSection } from './components/AnikoSection';
+import { ServicesSection } from './components/ServicesSection';
+import { CoursesSection } from './components/CoursesSection';
 import { AboutSection } from './components/AboutSection';
+import { VideoGallerySection } from './components/VideoGallerySection';
+import { AnikoSection } from './components/AnikoSection';
 import { ContactFooter } from './components/ContactFooter';
 import { VideoModal } from './components/VideoModal';
 import { KineticScrollMarquee, TornPaperEdge } from './components/EditorialMotifs';
-import type { VideoProject } from './data/portfolio';
+import type { PortfolioCategory, VideoProject } from './data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function PortfolioApp() {
   const [selectedProject, setSelectedProject] = useState<VideoProject | null>(null);
+  const [activeCategory, setActiveCategory] = useState<PortfolioCategory>('all');
+
+  const handleFilterPortfolio = (category: PortfolioCategory) => {
+    setActiveCategory(category);
+    const el = document.getElementById('portfolio');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -43,36 +54,53 @@ function PortfolioApp() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#101112] text-[#E8E5DC]">
+    <div className="relative min-h-screen bg-[#101112] text-[#f2e8d8]">
       {/* Subtle artisanal film grain atmosphere */}
       <div aria-hidden="true" className="film-grain-overlay pointer-events-none fixed inset-0 z-50" />
 
       <Navbar />
       <main>
-        {/* Darkroom Hero with 100% Vivid Approved Collage Banner */}
+        {/* 00. HERO: Above-the-fold identity + 6-layer interactive woodcut parallax */}
         <HeroSection />
         <KineticScrollMarquee />
 
-        {/* Charcoal Cinema Archive (10 Categories — Top Curated Highlights First) */}
-        <VideoGallerySection onSelectProject={setSelectedProject} />
-
-        {/* Torn Paper Tear -> Aged Paper Magazine Spread (Direct Response) */}
-        <TornPaperEdge fromColor="#101112" toColor="#E8E5DC" />
+        {/* 01. DIRECT RESPONSE: Cream paper editorial spread with structured mini-cases */}
+        <TornPaperEdge fromColor="#0B0C0D" toColor="#f2e8d8" />
         <DirectResponseSection onSelectProject={setSelectedProject} />
 
-        {/* Torn Paper Tear -> Deep Petroleum Green AI Production Studio */}
-        <TornPaperEdge fromColor="#E8E5DC" toColor="#0E3F42" flip />
+        {/* 02. IA PARA VÍDEO: Deep dark studio with avatar poster & 7-stage pipeline */}
+        <TornPaperEdge fromColor="#f2e8d8" toColor="#141617" flip />
         <AiLabSection />
-        <TornPaperEdge fromColor="#0E3F42" toColor="#F7F9FC" flip />
 
-        {/* Playful Original Project Break (ANIKO) */}
-        <AnikoSection onSelectProject={setSelectedProject} />
+        {/* 03. SERVIÇOS: Cream paper cards for retainers, reels in volume & projects */}
+        <TornPaperEdge fromColor="#141617" toColor="#f2e8d8" />
+        <ServicesSection onFilterPortfolio={handleFilterPortfolio} />
 
-        {/* Torn Paper Tear -> Aged Paper Zine Spread (About & Leadership) */}
-        <TornPaperEdge fromColor="#F7F9FC" toColor="#E8E5DC" />
+        {/* 04. CURSOS E INFOPRODUTOS: +100 courses edited for Kiwify & Hotmart */}
+        <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
+        <CoursesSection
+          onSelectProject={setSelectedProject}
+          onFilterPortfolio={handleFilterPortfolio}
+        />
+
+        {/* 05. SOBRE & GESTÃO: Editorial zine spread with leadership & career timeline */}
+        <TornPaperEdge fromColor="#101112" toColor="#f2e8d8" />
         <AboutSection />
-        <TornPaperEdge fromColor="#E8E5DC" toColor="#0C0D0E" flip />
+
+        {/* 06. ARQUIVO DE TRABALHOS: Complete searchable & filterable archive */}
+        <TornPaperEdge fromColor="#f2e8d8" toColor="#101112" flip />
+        <VideoGallerySection
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          onSelectProject={setSelectedProject}
+        />
+
+        {/* 07. ANIKO: Compact original educational animation showcase before contact */}
+        <TornPaperEdge fromColor="#101112" toColor="#F7F9FC" />
+        <AnikoSection onSelectProject={setSelectedProject} />
+        <TornPaperEdge fromColor="#F7F9FC" toColor="#0C0D0E" flip />
       </main>
+      {/* 08. CONTATO */}
       <ContactFooter />
       <VideoModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>

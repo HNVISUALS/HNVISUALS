@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Real jagged torn-paper SVG edge to transition organically between
- * contrasting editorial surfaces (#101112 Charcoal <-> #E8E5DC Aged Paper <-> #0E3F42 Petroleum).
+ * contrasting editorial surfaces (#101112 Charcoal <-> #f2e8d8 Cream Paper).
  */
 export const TornPaperEdge: React.FC<{
   fromColor: string;
@@ -36,7 +36,6 @@ export const TornPaperEdge: React.FC<{
 
 /**
  * Scroll-Scrubbed Kinetic Cinema Ticker + Rotating Reisado Medallion
- * Physically slides horizontally as the user scrolls, giving real motion-designer weight.
  */
 export const KineticScrollMarquee: React.FC = () => {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -62,44 +61,43 @@ export const KineticScrollMarquee: React.FC = () => {
 
   const items = [
     'H.N VISUALS',
-    'MOTION DESIGN 2D',
     'DIRECT RESPONSE',
-    'VIDEO EDITING',
-    'AI PRODUCTION',
-    'COLOR GRADING',
-    'POST-PRODUCTION',
+    'REELS EM VOLUME',
+    'MOTION DESIGN 2D',
+    'IA PARA VÍDEO',
+    'INFOPRODUTOS',
+    'PÓS-PRODUÇÃO',
   ];
 
   return (
     <div
       ref={wrapperRef}
       aria-hidden="true"
-      className="relative w-full overflow-hidden border-y border-[#684638]/60 bg-[#0B0C0D] py-3.5 select-none"
+      className="relative w-full overflow-hidden border-y border-[#684638]/60 bg-[#0B0C0D] py-3 select-none"
     >
-      <div className="filmstrip-track mb-2.5 opacity-65" />
+      <div className="filmstrip-track mb-2 opacity-65" />
       <div ref={trackRef}>
-        <div className="animate-kinetic-ticker flex w-max items-center gap-8 px-6 font-display text-xl sm:text-2xl font-extrabold uppercase tracking-[0.14em] text-[#E8E5DC]">
+        <div className="animate-kinetic-ticker flex w-max items-center gap-8 px-6 font-display text-lg sm:text-2xl font-extrabold uppercase tracking-[0.14em] text-[#f2e8d8]">
           {[...items, ...items, ...items].map((label, idx) => (
             <React.Fragment key={`${label}-${idx}`}>
-              <span className={idx % 2 === 1 ? 'italic text-[#CFC5B4]' : ''}>{label}</span>
+              <span className={idx % 2 === 1 ? 'italic text-[#e50920]' : ''}>{label}</span>
               <img
                 src="/assets/hn-visuals/cultural/reisado-ornament-medallion.png"
                 alt=""
                 loading="lazy"
-                className="animate-slow-spin h-7 w-7 object-contain opacity-95"
+                className="animate-slow-spin h-6 w-6 sm:h-7 sm:w-7 object-contain opacity-95"
               />
             </React.Fragment>
           ))}
         </div>
       </div>
-      <div className="filmstrip-track mt-2.5 opacity-65" />
+      <div className="filmstrip-track mt-2 opacity-65" />
     </div>
   );
 };
 
 /**
  * Animated Motion-Designer Bezier Keyframe Curve & Audio Equalizer Strip
- * Draws itself on scroll and pulses subtly like an After Effects Graph Editor.
  */
 export const AnimatedBezierTimeline: React.FC<{ dark?: boolean }> = ({ dark = true }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -138,29 +136,27 @@ export const AnimatedBezierTimeline: React.FC<{ dark?: boolean }> = ({ dark = tr
       aria-hidden="true"
       className={`flex flex-wrap items-center justify-between gap-4 border px-4 py-2.5 font-mono-tech text-[10px] tracking-[0.18em] ${
         dark
-          ? 'border-[#684638]/60 bg-[#141617] text-[#CFC5B4]'
-          : 'border-[#101112]/25 bg-[#CFC5B4]/40 text-[#101112]'
+          ? 'border-[#684638]/60 bg-[#141617] text-[#dfd2be]'
+          : 'border-[#101112]/25 bg-[#e5d9c4]/60 text-[#101112]'
       }`}
     >
-      {/* Bezier Keyframe Graph */}
       <div className="flex items-center gap-3">
-        <span className="text-[#B9474B] font-semibold">◆ KEYFRAME_EASE</span>
+        <span className="text-[#e50920] font-semibold">◆ KEYFRAME_EASE</span>
         <svg width="160" height="28" viewBox="0 0 160 28" fill="none" className="overflow-visible">
           <line x1="6" y1="22" x2="154" y2="22" stroke="currentColor" strokeOpacity="0.2" strokeDasharray="3 3" />
           <path
             d="M 8 22 C 45 22, 52 5, 84 14 C 112 22, 125 6, 152 6"
-            stroke="#176B70"
+            stroke="#e50920"
             strokeWidth="2"
             strokeDasharray="320"
             className="bezier-path-draw"
           />
-          <polygon points="8,18 12,22 8,26 4,22" fill="#B9474B" />
-          <polygon points="84,10 88,14 84,18 80,14" fill="#176B70" />
-          <polygon points="152,2 156,6 152,10 148,6" fill="#B9474B" />
+          <polygon points="8,18 12,22 8,26 4,22" fill="#e50920" />
+          <polygon points="84,10 88,14 84,18 80,14" fill={dark ? '#f2e8d8' : '#101112'} />
+          <polygon points="152,2 156,6 152,10 148,6" fill="#e50920" />
         </svg>
       </div>
 
-      {/* Live Audio Equalizer Bars */}
       <div className="flex items-center gap-3">
         <div className="flex items-end gap-[3px] h-5">
           {bars.map((h, i) => (
@@ -170,12 +166,12 @@ export const AnimatedBezierTimeline: React.FC<{ dark?: boolean }> = ({ dark = tr
               style={{
                 height: `${h}px`,
                 maxHeight: '20px',
-                backgroundColor: i % 3 === 0 ? '#B9474B' : '#176B70',
+                backgroundColor: i % 3 === 0 ? '#e50920' : dark ? '#f2e8d8' : '#101112',
               }}
             />
           ))}
         </div>
-        <span className="hidden sm:inline uppercase opacity-75">24FPS · TIMELINE SYNC</span>
+        <span className="hidden sm:inline uppercase opacity-80">24FPS · TIMELINE SYNC</span>
       </div>
     </div>
   );
@@ -183,7 +179,6 @@ export const AnimatedBezierTimeline: React.FC<{ dark?: boolean }> = ({ dark = tr
 
 /**
  * Scroll-Linked Parallax Craft Ornament
- * Gives floating woodcut/leather elements tangible depth and gentle rotation on scroll.
  */
 export const ScrollParallaxEmblem: React.FC<{
   src: string;
@@ -226,16 +221,17 @@ export const ScrollParallaxEmblem: React.FC<{
 };
 
 /**
- * Artisanal Ink Stamp Badge
+ * Artisanal Ink Stamp Badge (Unified Brand Red #e50920 / Cream #f2e8d8 / Charcoal #101112)
  */
 export const InkStampBadge: React.FC<{
   children: React.ReactNode;
-  variant?: 'teal' | 'red' | 'charcoal';
-}> = ({ children, variant = 'teal' }) => {
+  variant?: 'red' | 'charcoal' | 'cream' | 'teal';
+}> = ({ children, variant = 'red' }) => {
   const styles = {
-    teal: 'bg-[#176B70] text-[#E8E5DC]',
-    red: 'bg-[#B9474B] text-[#E8E5DC]',
-    charcoal: 'bg-[#101112] text-[#E8E5DC]',
+    red: 'bg-[#e50920] text-[#f2e8d8]',
+    charcoal: 'bg-[#101112] text-[#f2e8d8]',
+    cream: 'bg-[#f2e8d8] text-[#101112]',
+    teal: 'bg-[#1a5c60] text-[#f2e8d8]',
   }[variant];
 
   return (

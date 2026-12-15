@@ -88,6 +88,15 @@ export interface TranslationSchema {
     cloneBadge: string;
     cloneNoteTitle: string;
     cloneDesc: string;
+    avatarAdEyebrow: string;
+    avatarAdTitle: string;
+    avatarAdSubtitle: string;
+    avatarAdPhotoLabel: string;
+    avatarAdPhotoBadge: string;
+    avatarAdPhotoDesc: string;
+    avatarAdVideoLabel: string;
+    avatarAdVideoBadge: string;
+    avatarAdVideoDesc: string;
     workflowTitle: string;
     workflowSteps: { code: string; label: string }[];
   };
@@ -332,6 +341,18 @@ export const translations: Record<Language, TranslationSchema> = {
       cloneNoteTitle: 'Resultado 100% clone de IA + edição manual',
       cloneDesc:
         'Clone digital (imagem, voz sincronizada em Lip Sync e novo cenário) finalizado no Premiere Pro com cortes, trilha, B-rolls e legendas.',
+      avatarAdEyebrow: 'AVATAR PARA PROPAGANDA · FOTO → VÍDEO COM IA',
+      avatarAdTitle: 'Criação de Avatar para Propaganda',
+      avatarAdSubtitle:
+        'Transformação de uma única fotografia em um apresentador digital realista para anúncios e vídeos comerciais em formato vertical 9:16.',
+      avatarAdPhotoLabel: '01. Fotografia Original de Referência',
+      avatarAdPhotoBadge: 'FOTO ORIGINAL',
+      avatarAdPhotoDesc:
+        'Imagem estática utilizada como base para preservar traços faciais, identidade e expressão natural na criação do avatar.',
+      avatarAdVideoLabel: '02. Propaganda Finalizada com Avatar de IA',
+      avatarAdVideoBadge: 'AVATAR DE IA · PROPAGANDA',
+      avatarAdVideoDesc:
+        'Vídeo comercial gerado com avatar digital de IA a partir da foto original, pronto para campanhas e redes sociais.',
       workflowTitle: 'FLUXO DE PRODUÇÃO COM IA (ROTEIRO · CLONE DE VOZ · AVATAR · EDIÇÃO)',
       workflowSteps: [
         { code: '01', label: 'Roteiro & Referência' },
@@ -749,6 +770,18 @@ export const translations: Record<Language, TranslationSchema> = {
       cloneNoteTitle: 'AI clone result + manual post-production',
       cloneDesc:
         'Digital AI clone (visuals, Lip-Synced voice, and new environment) finished in Premiere Pro with cuts, score, B-roll, and captions.',
+      avatarAdEyebrow: 'AI COMMERCIAL AVATAR · PHOTO → AI VIDEO',
+      avatarAdTitle: 'AI Avatar Creation for Commercials',
+      avatarAdSubtitle:
+        'Turning a single still photograph into a realistic digital presenter for vertical 9:16 advertising and commercial videos.',
+      avatarAdPhotoLabel: '01. Original Reference Photograph',
+      avatarAdPhotoBadge: 'ORIGINAL PHOTO',
+      avatarAdPhotoDesc:
+        'Single still photograph used as the base reference to preserve facial features and natural likeness.',
+      avatarAdVideoLabel: '02. Final Commercial Video with AI Avatar',
+      avatarAdVideoBadge: 'AI AVATAR · AD',
+      avatarAdVideoDesc:
+        'Commercial spot generated with an AI digital avatar from the original photo, ready for ad campaigns and social feeds.',
       workflowTitle: 'AI PRODUCTION WORKFLOW (SCRIPT · VOICE CLONE · AVATAR · EDITING)',
       workflowSteps: [
         { code: '01', label: 'Script & Reference' },

@@ -14,8 +14,8 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
   onFilterPortfolio,
 }) => {
   const { lang, t } = useLanguage();
-  const courseProjects = VIDEO_PROJECTS.filter(
-    (p) => p.id === 'exemplo-aula' || p.id === 'professor-redacao'
+  const courseProjects = VIDEO_PROJECTS.filter((p) =>
+    ['exemplo-aula', 'aula-com-slides', 'aula-curso-online', 'professor-redacao'].includes(p.id)
   );
 
   return (

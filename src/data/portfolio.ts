@@ -62,6 +62,9 @@ export const MEDIA_ASSETS = {
   aiOriginalPoster: '/media/thumbnails/romulo-original.webp',
   aiCloneVideo: '/media/ai-demo/romulo-ai-clone-avatar.mp4',
   aiClonePoster: '/media/thumbnails/romulo-ai-clone.webp',
+  aiAvatarAdPhoto: '/media/ai-demo/avatar-ad-photo.webp',
+  aiAvatarAdVideo: '/media/ai-demo/avatar-ad-video.mp4',
+  aiAvatarAdPoster: '/media/thumbnails/avatar-ad-video.webp',
 };
 
 const WHATSAPP_PREFILL = encodeURIComponent(
@@ -123,12 +126,12 @@ export const ARCHIVE_CATEGORY_PRIORITY: Exclude<PortfolioCategory, 'all'>[] = [
  */
 export const REELS_SHOWCASE_IDS: string[] = [
   'squeeze-criancas',
+  'plugou-recarga-rapida',
   'trattoria-camillis',
   'panda-origem',
   'philipeia-felicidades',
-  'plugou-viabilidade',
+  'reels-dinamico-social',
   'squeeze-black',
-  'squeeze-milkshake',
   'prediletto',
 ];
 
@@ -345,6 +348,24 @@ export const VIDEO_PROJECTS: VideoProject[] = [
 
   // === COMMERCIAL & PERFORMANCE ADS ===
   {
+    id: 'plugou-recarga-rapida',
+    title: { pt: 'Recarga Rápida — Campanha Comercial', en: 'Fast Charging — Commercial Spot' },
+    clientOrProject: 'Plugou',
+    category: 'commercial',
+    aspect: '9:16',
+    duration: '00:37',
+    resolution: '1080×1920',
+    videoSrc: '/media/commercial/plugou-recarga-rapida.mp4',
+    posterSrc: '/media/thumbnails/plugou-recarga-rapida.webp',
+    description: {
+      pt: 'Peça comercial vertical com edição dinâmica, grafismos informativos e foco em retenção.',
+      en: 'Vertical commercial piece featuring dynamic editing, informative graphics, and retention pacing.',
+    },
+    role: { pt: 'Edição & Motion Graphics', en: 'Editing & Motion Graphics' },
+    tools: ['Premiere Pro', 'After Effects'],
+    featured: true,
+  },
+  {
     id: 'squeeze-black',
     title: { pt: 'Campanha Promocional Black', en: 'Black Promotional Campaign' },
     clientOrProject: 'Squeeze',
@@ -400,6 +421,27 @@ export const VIDEO_PROJECTS: VideoProject[] = [
 
   // === ARTIFICIAL INTELLIGENCE ===
   {
+    id: 'avatar-ad-video',
+    title: {
+      pt: 'Avatar de IA para Propaganda (Foto → Vídeo)',
+      en: 'AI Commercial Avatar (Photo → Video)',
+    },
+    clientOrProject: 'AI Video Production',
+    category: 'ai',
+    aspect: '9:16',
+    duration: '00:14',
+    resolution: '1080×1920',
+    videoSrc: '/media/ai-demo/avatar-ad-video.mp4',
+    posterSrc: '/media/thumbnails/avatar-ad-video.webp',
+    description: {
+      pt: 'Criação de avatar digital de IA para propaganda vertical 9:16 a partir de uma única fotografia.',
+      en: 'AI digital avatar commercial created in vertical 9:16 format from a single reference photograph.',
+    },
+    role: { pt: 'Criação de Avatar IA & Pós-Produção', en: 'AI Avatar Creation & Post-Production' },
+    tools: ['AI Workflow', 'Premiere Pro'],
+    featured: true,
+  },
+  {
     id: 'romulo-ai-clone',
     title: {
       pt: 'Videoaula com Avatar IA + Premiere Pro',
@@ -422,6 +464,42 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   },
 
   // === COURSES & EDUCATION ===
+  {
+    id: 'aula-com-slides',
+    title: { pt: 'Aula Online — Composição com Slides', en: 'Online Lesson — Slide Compositing' },
+    clientOrProject: 'Hotmart & Kiwify',
+    category: 'courses',
+    aspect: '16:9',
+    duration: '00:22',
+    resolution: '1920×1080',
+    videoSrc: '/media/courses/aula-com-slides.mp4',
+    posterSrc: '/media/thumbnails/aula-com-slides.webp',
+    description: {
+      pt: 'Trecho de aula online com integração de slides, ritmo didático limpo e tratamento de áudio.',
+      en: 'Online course lesson excerpt featuring integrated slide compositing, clean pacing, and audio treatment.',
+    },
+    role: { pt: 'Edição Educacional & Pós-Produção', en: 'Educational Editing & Post-Production' },
+    tools: ['Premiere Pro', 'After Effects'],
+    featured: true,
+  },
+  {
+    id: 'aula-curso-online',
+    title: { pt: 'Aula Online — Edição Didática & Ritmo', en: 'Online Lesson — Instructional Edit' },
+    clientOrProject: 'Hotmart & Kiwify',
+    category: 'courses',
+    aspect: '16:9',
+    duration: '00:47',
+    resolution: '1920×1080',
+    videoSrc: '/media/courses/aula-curso-online.mp4',
+    posterSrc: '/media/thumbnails/aula-curso-online.webp',
+    description: {
+      pt: 'Trecho de aula gravada para curso online com cortes precisos, clareza visual e acabamento profissional.',
+      en: 'Recorded online course lesson excerpt edited with sharp cuts, visual clarity, and studio finishing.',
+    },
+    role: { pt: 'Edição Educacional', en: 'Educational Editing' },
+    tools: ['Premiere Pro'],
+    featured: true,
+  },
   {
     id: 'exemplo-aula',
     title: { pt: 'Aula Online — Motion Educacional', en: 'Online Lesson — Educational Motion' },
@@ -852,6 +930,24 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   },
 
   // === SOCIAL MEDIA (REELS IN VOLUME) ===
+  {
+    id: 'reels-dinamico-social',
+    title: { pt: 'Reels Dinâmico — Conteúdo Vertical', en: 'Dynamic Vertical Reel — Social Media' },
+    clientOrProject: 'Social Media',
+    category: 'social',
+    aspect: '9:16',
+    duration: '00:29',
+    resolution: '1080×1920',
+    videoSrc: '/media/social/reels-dinamico-social.mp4',
+    posterSrc: '/media/thumbnails/reels-dinamico-social.webp',
+    description: {
+      pt: 'Edição vertical ágil para redes sociais com cortes precisos, ritmo de retenção e acabamento limpo.',
+      en: 'Agile vertical social media edit with sharp cuts, retention pacing, and clean finishing.',
+    },
+    role: { pt: 'Edição & Pós-Produção', en: 'Editing & Post-Production' },
+    tools: ['Premiere Pro', 'After Effects'],
+    featured: true,
+  },
   {
     id: 'squeeze-criancas',
     title: { pt: 'Entrevista com as Crianças', en: 'Kids Interview Reel' },

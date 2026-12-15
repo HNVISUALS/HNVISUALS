@@ -8,12 +8,13 @@ export const Navbar: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Ordered strictly to match the new page hierarchy:
-  // Hero -> Direct Response -> IA -> Serviços -> Cursos -> Sobre & Gestão -> Arquivo -> ANIKO -> Contato
+  // Ordered strictly to match the Reels-first architecture:
+  // Hero -> 01 Reels -> 02 Serviços -> 03 IA -> 04 Direct Response -> 05 Cursos -> 06 Sobre -> 07 Arquivo -> 09 Contato
   const navItems = [
-    { id: 'direct-response', label: t.nav.directResponse },
-    { id: 'ai-lab', label: t.nav.aiLab },
+    { id: 'reels', label: t.nav.reels },
     { id: 'services', label: t.nav.services },
+    { id: 'ai-lab', label: t.nav.aiLab },
+    { id: 'direct-response', label: t.nav.directResponse },
     { id: 'courses', label: t.nav.courses },
     { id: 'about', label: t.nav.about },
     { id: 'portfolio', label: t.nav.portfolio },
@@ -61,13 +62,13 @@ export const Navbar: React.FC = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-5" aria-label="Main navigation">
+          <nav className="hidden xl:flex items-center gap-4" aria-label="Main navigation">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => scrollTo(item.id)}
-                className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#dfd2be] hover:text-[#f2e8d8] chromatic-hover transition-colors cursor-pointer"
+                className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#dfd2be] hover:text-[#f2e8d8] chromatic-hover transition-colors cursor-pointer"
               >
                 {item.label}
               </button>
@@ -138,13 +139,13 @@ export const Navbar: React.FC = () => {
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-[55] flex flex-col justify-center bg-[#101112] px-6 sm:px-8 pt-20 pb-8 overflow-y-auto xl:hidden"
           >
-            <div className="space-y-3.5 max-w-md mx-auto w-full">
+            <div className="space-y-3 max-w-md mx-auto w-full">
               {navItems.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => scrollTo(item.id)}
-                  className="flex w-full items-baseline justify-between border-b border-[#684638]/40 pb-3 text-left group cursor-pointer"
+                  className="flex w-full items-baseline justify-between border-b border-[#684638]/40 pb-2.5 text-left group cursor-pointer"
                 >
                   <span className="font-display text-2xl sm:text-3xl font-bold tracking-wide text-[#f2e8d8] group-hover:text-[#e50920] transition-colors">
                     {item.label}

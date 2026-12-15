@@ -14,7 +14,9 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
   onFilterPortfolio,
 }) => {
   const { lang, t } = useLanguage();
-  const courseProjects = VIDEO_PROJECTS.filter((p) => p.category === 'courses').slice(0, 4);
+  const courseProjects = VIDEO_PROJECTS.filter(
+    (p) => p.id === 'exemplo-aula' || p.id === 'professor-redacao'
+  );
 
   return (
     <section

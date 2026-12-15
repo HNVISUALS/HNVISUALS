@@ -60,7 +60,7 @@ export const MEDIA_ASSETS = {
   anikoLogo: '/images/aniko/logo.jpeg',
   aiOriginalVideo: '/media/ai-demo/romulo-original.mp4',
   aiOriginalPoster: '/media/thumbnails/romulo-original.webp',
-  aiCloneVideo: '/media/ai-demo/romulo-ai-clone.mp4',
+  aiCloneVideo: '/media/ai-demo/romulo-ai-clone-avatar.mp4',
   aiClonePoster: '/media/thumbnails/romulo-ai-clone.webp',
 };
 
@@ -68,28 +68,30 @@ const WHATSAPP_PREFILL = encodeURIComponent(
   'Olá, Henrique! Vi seu portfólio H.N Visual e quero falar sobre um projeto/vaga.'
 );
 
+const WHATSAPP_REELS_PREFILL = encodeURIComponent(
+  'Olá, Henrique! Vi seu portfólio H.N Visual e quero conversar sobre edição de reels e criativos para redes sociais.'
+);
+
 export const CONTACT_INFO = {
   whatsappUrl: `https://wa.me/5581988420706?text=${WHATSAPP_PREFILL}`,
+  whatsappReelsUrl: `https://wa.me/5581988420706?text=${WHATSAPP_REELS_PREFILL}`,
   phoneDisplay: '+55 (81) 98842-0706',
   email: 'henriquenetopsi@gmail.com',
   emailUrl: 'mailto:henriquenetopsi@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/henrique-neto-8495b2223/',
-  /**
-   * [PENDÊNCIA HENRIQUE]: Substituir pelo PDF definitivo em /public/docs/curriculo-henrique-neto.pdf
-   */
   resumePdfUrl: '/docs/curriculo-henrique-neto.pdf',
 };
 
 export const PORTFOLIO_CATEGORY_ORDER: PortfolioCategory[] = [
   'all',
-  'vsl',
+  'social',
   'commercial',
-  'ai',
-  'courses',
+  'gastronomy',
   'motion',
   'youtube',
-  'gastronomy',
-  'social',
+  'ai',
+  'courses',
+  'vsl',
   'institutional',
   'sports',
   'technology',
@@ -98,22 +100,36 @@ export const PORTFOLIO_CATEGORY_ORDER: PortfolioCategory[] = [
 
 /**
  * Default archive priority order (unfiltered):
- * VSLs/DR -> Publicidade -> IA -> Tecnologia -> Cursos/Educação -> Motion Design -> YouTube ->
- * Gastronomia -> Redes Sociais -> Institucionais -> Esportes -> Projetos Autorais
+ * Redes sociais, publicidade e gastronomia primeiro; depois motion, YouTube, IA, cursos,
+ * VSLs/direct response, institucionais, esportes, tecnologia e projetos autorais.
  */
 export const ARCHIVE_CATEGORY_PRIORITY: Exclude<PortfolioCategory, 'all'>[] = [
-  'vsl',
+  'social',
   'commercial',
-  'ai',
-  'technology',
-  'courses',
+  'gastronomy',
   'motion',
   'youtube',
-  'gastronomy',
-  'social',
+  'ai',
+  'courses',
+  'vsl',
   'institutional',
   'sports',
+  'technology',
   'original',
+];
+
+/**
+ * Curated highlights for 01 // Reels & Criativos (existing real work across Social, Commercial & Gastronomy)
+ */
+export const REELS_SHOWCASE_IDS: string[] = [
+  'squeeze-criancas',
+  'trattoria-camillis',
+  'panda-origem',
+  'philipeia-felicidades',
+  'plugou-viabilidade',
+  'squeeze-black',
+  'squeeze-milkshake',
+  'prediletto',
 ];
 
 export const VIDEO_PROJECTS: VideoProject[] = [
@@ -409,21 +425,20 @@ export const VIDEO_PROJECTS: VideoProject[] = [
       pt: 'Videoaula com Avatar IA + Premiere Pro',
       en: 'Online Lesson with AI Avatar + Premiere Pro',
     },
-    clientOrProject: 'Produção Audiovisual com IA',
+    clientOrProject: 'AI Video Production',
     category: 'ai',
     aspect: '16:9',
-    duration: '01:12',
+    duration: '01:00',
     resolution: '1920×1080',
-    videoSrc: '/media/ai-demo/romulo-ai-clone.mp4',
+    videoSrc: '/media/ai-demo/romulo-ai-clone-avatar.mp4',
     posterSrc: '/media/thumbnails/romulo-ai-clone.webp',
     description: {
       pt: 'Avatar digital e voz clonada sob autorização finalizados com edição manual no Premiere Pro.',
       en: 'Authorized AI digital avatar and voice clone finished with manual Premiere Pro editing.',
     },
     role: { pt: 'Pipeline IA & Pós-Produção', en: 'AI Pipeline & Post-Production' },
-    tools: ['IA Generativa', 'Premiere Pro'],
+    tools: ['AI Workflow', 'Premiere Pro'],
     featured: true,
-    startAtSeconds: 11,
   },
 
   // === COURSES & EDUCATION ===
@@ -447,39 +462,43 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   },
   {
     id: 'curso-gestao',
-    title: { pt: 'Curso de Gestão — Módulo Educacional', en: 'Management Course — Lesson Module' },
-    clientOrProject: 'Infoproduto · Educação',
-    category: 'courses',
+    title: {
+      pt: 'Divulgação — Curso Gestão em Sustentabilidade (ESG)',
+      en: 'Promo Ad — ESG Sustainability Course',
+    },
+    clientOrProject: 'Publicidade · Educação',
+    category: 'commercial',
     aspect: '16:9',
     duration: '00:30',
     resolution: '1920×1080',
     videoSrc: '/media/courses/curso-gestao.mp4',
     posterSrc: '/media/thumbnails/curso-gestao.webp',
     description: {
-      pt: 'Conteúdo educacional editado com grafismos de apoio e organização visual limpa.',
-      en: 'Educational module edited with clean supporting graphics and visual hierarchy.',
+      pt: 'Peça publicitária em motion graphics para divulgação de curso e matrículas.',
+      en: 'Promotional motion graphics spot created to advertise course enrollment.',
     },
-    role: { pt: 'Edição & Motion Graphics', en: 'Editing & Motion Graphics' },
+    role: { pt: 'Motion Graphics & Edição', en: 'Motion Graphics & Editing' },
     tools: ['Premiere Pro', 'After Effects'],
-    featured: true,
   },
   {
     id: 'masterclass-gestao',
-    title: { pt: 'Masterclass de Gestão — Chamada & Pacote', en: 'Management Masterclass — Promo & Package' },
-    clientOrProject: 'Infoproduto · Lançamento',
-    category: 'courses',
+    title: {
+      pt: 'Divulgação — Masterclass Energia Solar Fotovoltaica',
+      en: 'Promo Ad — Solar Energy Masterclass',
+    },
+    clientOrProject: 'Publicidade · Curso Presencial',
+    category: 'commercial',
     aspect: '16:9',
     duration: '00:30',
     resolution: '1920×1080',
     videoSrc: '/media/courses/masterclass-gestao.mp4',
     posterSrc: '/media/thumbnails/masterclass-gestao.webp',
     description: {
-      pt: 'Chamada e conteúdo de masterclass com identidade gráfica consistente.',
-      en: 'Masterclass promo and lesson edit with cohesive graphic packaging.',
+      pt: 'Propaganda promocional para divulgação de masterclass e curso presencial.',
+      en: 'Promotional commercial advertising an in-person masterclass and course.',
     },
     role: { pt: 'Edição & Motion 2D', en: 'Editing & 2D Motion' },
     tools: ['Premiere Pro', 'After Effects'],
-    featured: true,
   },
   {
     id: 'professor-redacao',

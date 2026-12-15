@@ -98,7 +98,7 @@ export const HeroParallaxBanner: React.FC<HeroParallaxBannerProps> = ({ children
         {
           opacity: 1,
           scale: 1,
-          duration: 0.8,
+          duration: 0.75,
           stagger: 0.05,
           ease: 'power3.out',
         }
@@ -111,7 +111,6 @@ export const HeroParallaxBanner: React.FC<HeroParallaxBannerProps> = ({ children
     const stage = stageRef.current;
     if (!stage) return;
 
-    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let targetX = 0;
@@ -120,7 +119,7 @@ export const HeroParallaxBanner: React.FC<HeroParallaxBannerProps> = ({ children
     let currentY = 0;
     let isInteracting = false;
     let rafId = 0;
-    let startTime = performance.now();
+    const startTime = performance.now();
 
     const updateTargetFromPoint = (clientX: number, clientY: number) => {
       const rect = stage.getBoundingClientRect();
@@ -144,7 +143,7 @@ export const HeroParallaxBanner: React.FC<HeroParallaxBannerProps> = ({ children
     };
 
     const handleTouchMove = (e: TouchEvent) => {
-      if (prefersReducedMotion || e.touches.length === 0) return;
+      if (e.touches.length === 0) return;
       const touch = e.touches[0];
       updateTargetFromPoint(touch.clientX, touch.clientY);
     };
@@ -156,24 +155,27 @@ export const HeroParallaxBanner: React.FC<HeroParallaxBannerProps> = ({ children
     };
 
     const tick = (now: number) => {
-      // On mobile/touch devices (no mouse), run a gentle ambient sway unless reduced motion is enabled
-      if (isCoarsePointer && !isInteracting && !prefersReducedMotion) {
+      const isCompactOrTouch =
+        window.innerWidth < 1024 || window.matchMedia('(pointer: coarse)').matches;
+
+      // On mobile/tablet (no mouse), run a smooth visible figure-8 depth sway
+      if (isCompactOrTouch && !isInteracting) {
         const elapsed = (now - startTime) / 1000;
-        targetX = Math.sin(elapsed * 0.65) * 0.45;
-        targetY = Math.cos(elapsed * 0.45) * 0.3;
+        const motionFactor = prefersReducedMotion ? 0.55 : 1;
+        targetX = Math.sin(elapsed * 0.85) * 0.72 * motionFactor;
+        targetY = Math.sin(elapsed * 0.55) * 0.45 * motionFactor;
       }
 
-      const easing = isInteracting ? 0.085 : 0.05;
+      const easing = isInteracting ? 0.09 : 0.055;
       currentX += (targetX - currentX) * easing;
       currentY += (targetY - currentY) * easing;
 
-      if (!isInteracting && !isCoarsePointer && Math.abs(currentX) < 0.0005 && Math.abs(currentY) < 0.0005) {
+      if (!isInteracting && !isCompactOrTouch && Math.abs(currentX) < 0.0005 && Math.abs(currentY) < 0.0005) {
         currentX = 0;
         currentY = 0;
       }
 
-      // Reduce max travel slightly on narrow mobile screens so layers stay composed
-      const mobileScale = isCoarsePointer ? 0.6 : 1;
+      const mobileScale = isCompactOrTouch ? 0.8 : 1;
 
       for (let i = 0; i < BANNER_LAYERS.length; i++) {
         const el = layerRefs.current[i];
@@ -205,7 +207,7 @@ export const HeroParallaxBanner: React.FC<HeroParallaxBannerProps> = ({ children
   return (
     <div
       ref={stageRef}
-      className="relative mx-auto max-w-[1680px] min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] lg:aspect-[2/1] w-full overflow-hidden bg-[#101112] select-none"
+      className="relative mx-auto max-w-[1680px] aspect-[2/1] w-full overflow-hidden bg-[#101112] select-none"
       aria-label="H.N VISUALS — Ilustração interativa em camadas de profundidade"
     >
       {/* 6 Independent Depth Planes (Back -> Front) */}
@@ -237,17 +239,19 @@ export const HeroParallaxBanner: React.FC<HeroParallaxBannerProps> = ({ children
         </div>
       ))}
 
-      {/* Foreground Overlay Slot (Hero Identity & CTAs — pointer-events-none so parallax tracks everywhere) */}
-      <div className="relative z-20 h-full w-full pointer-events-none">{children}</div>
+      {/* Desktop Overlay Slot (Hidden on mobile so mobile banner breathes cleanly without text collision) */}
+      <div className="relative z-20 hidden lg:block h-full w-full pointer-events-none">
+        {children}
+      </div>
 
       {/* Subtle Interactive Parallax Hint */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 right-3 sm:bottom-5 sm:right-6 z-20 flex items-center gap-1.5 bg-[#101112]/80 backdrop-blur-sm border border-[#f2e8d8]/20 px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#f2e8d8]/85"
+        className="pointer-events-none absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-5 z-20 flex items-center gap-1.5 bg-[#101112]/82 backdrop-blur-sm border border-[#f2e8d8]/20 px-2.5 sm:px-3 py-1 sm:py-1.5 font-mono-tech text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#f2e8d8]/90"
       >
         <Move className="h-3 w-3 text-[#e50920]" />
-        <span className="hidden sm:inline">{t.hero.parallaxHintDesktop}</span>
-        <span className="sm:hidden">{t.hero.parallaxHintMobile}</span>
+        <span className="hidden lg:inline">{t.hero.parallaxHintDesktop}</span>
+        <span className="lg:hidden">{t.hero.parallaxHintMobile}</span>
       </div>
     </div>
   );

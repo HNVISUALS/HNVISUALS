@@ -1,34 +1,21 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Cpu, ArrowRight } from 'lucide-react';
 import { MEDIA_ASSETS } from '../data/portfolio';
 import { useLanguage } from '../i18n/LanguageContext';
 import { InkStampBadge } from './EditorialMotifs';
 
 /**
- * 02 // IA PARA VÍDEO
- * Deep dark technical studio (#141617) unified with Brand Red (#e50920) and Cream (#f2e8d8).
- * - Clone poster displays the AI avatar speaking (12s frame), not the drone B-roll.
- * - Clone player automatically starts at 11s (the avatar cut) when loaded.
+ * 03 // IA PARA VÍDEO
+ * - Clone proof video uses the clean avatar-start clip (romulo-ai-clone-avatar.mp4) with zero drone B-roll.
+ * - preload="none" and no autoPlay so it never plays or downloads on scroll.
  */
 export const AiLabSection: React.FC = () => {
   const { t } = useLanguage();
-  const cloneVideoRef = useRef<HTMLVideoElement>(null);
-  const hasSeekedRef = useRef(false);
-
-  const handleCloneLoadedMetadata = () => {
-    const v = cloneVideoRef.current;
-    if (!v || hasSeekedRef.current) return;
-    // Skip initial ~11s agricultural drone B-roll so the proof video starts directly on the AI avatar
-    if (v.duration > 12) {
-      v.currentTime = 11;
-      hasSeekedRef.current = true;
-    }
-  };
 
   return (
     <section
       id="ai-lab"
-      className="relative bg-[#141617] text-[#f2e8d8] py-20 sm:py-28 overflow-hidden"
+      className="relative border-t border-[#684638]/40 bg-[#141617] text-[#f2e8d8] py-18 sm:py-24 overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -52,7 +39,7 @@ export const AiLabSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Dual NLE Source / Program Monitors */}
+        {/* Dual NLE Source / Program Monitors (Zero autoplay, preload="none") */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           <div className="bg-[#101112] border border-[#f2e8d8]/20 p-4 sm:p-6 flex flex-col justify-between space-y-5 shadow-2xl">
             <div className="flex items-center justify-between gap-2 border-b border-dashed border-[#684638]/70 pb-3 font-mono-tech text-xs">
@@ -92,13 +79,11 @@ export const AiLabSection: React.FC = () => {
 
             <div className="relative aspect-video w-full bg-black overflow-hidden border border-[#e50920]/40">
               <video
-                ref={cloneVideoRef}
-                src={`${MEDIA_ASSETS.aiCloneVideo}#t=11`}
+                src={MEDIA_ASSETS.aiCloneVideo}
                 poster={MEDIA_ASSETS.aiClonePoster}
-                onLoadedMetadata={handleCloneLoadedMetadata}
                 controls
                 playsInline
-                preload="metadata"
+                preload="none"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -110,7 +95,7 @@ export const AiLabSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Highlighted AI Production Flow (Roteiro -> Clone de Voz -> Avatar -> Edição -> Entrega) */}
+        {/* Highlighted AI Production Flow */}
         <div className="bg-[#101112] border border-[#f2e8d8]/15 p-5 sm:p-7">
           <div className="mb-4 font-mono-tech text-xs uppercase tracking-[0.2em] text-[#f2e8d8]">
             {t.aiLab.workflowTitle}

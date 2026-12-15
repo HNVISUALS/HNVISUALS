@@ -21,9 +21,10 @@ export interface TranslationSchema {
     htmlLang: string;
   };
   nav: {
-    directResponse: string;
-    aiLab: string;
+    reels: string;
     services: string;
+    aiLab: string;
+    directResponse: string;
     courses: string;
     about: string;
     portfolio: string;
@@ -51,21 +52,26 @@ export interface TranslationSchema {
     obstacleTitle: string;
     dimensions: { tag: string; desc: string }[];
   };
-  directResponse: {
+  reelsShowcase: {
     eyebrow: string;
     titleStart: string;
     titleAccent: string;
     subtitle: string;
-    disclaimer: string;
-    capabilities: { title: string; desc: string }[];
-    watchCase: string;
-    caseLabels: {
-      role: string;
-      deliverable: string;
-      objective: string;
-      editingDecision: string;
-      result: string;
-    };
+    ctaWhatsapp: string;
+    seeAllArchive: string;
+  };
+  services: {
+    eyebrow: string;
+    titleStart: string;
+    titleAccent: string;
+    subtitle: string;
+    viewExamples: string;
+    viewManagement: string;
+    cardCta: string;
+    retainerEyebrow: string;
+    retainerTitle: string;
+    retainerCta: string;
+    items: ServiceItem[];
   };
   aiLab: {
     eyebrow: string;
@@ -83,18 +89,21 @@ export interface TranslationSchema {
     workflowTitle: string;
     workflowSteps: { code: string; label: string }[];
   };
-  services: {
+  directResponse: {
     eyebrow: string;
     titleStart: string;
     titleAccent: string;
     subtitle: string;
-    viewExamples: string;
-    viewManagement: string;
-    cardCta: string;
-    retainerEyebrow: string;
-    retainerTitle: string;
-    retainerCta: string;
-    items: ServiceItem[];
+    disclaimer: string;
+    capabilities: { title: string; desc: string }[];
+    watchCase: string;
+    caseLabels: {
+      role: string;
+      deliverable: string;
+      objective: string;
+      editingDecision: string;
+      result: string;
+    };
   };
   coursesSection: {
     eyebrow: string;
@@ -104,27 +113,6 @@ export interface TranslationSchema {
     proofBadge: string;
     seeAllBtn: string;
     pillars: { title: string; desc: string }[];
-  };
-  portfolio: {
-    eyebrow: string;
-    titleStart: string;
-    titleAccent: string;
-    description: string;
-    searchPlaceholder: string;
-    loadMore: string;
-    showingCount: (shown: number, total: number) => string;
-    emptyState: string;
-    watchBtn: string;
-    categories: Record<PortfolioCategory, string>;
-  };
-  aniko: {
-    eyebrow: string;
-    titleLine1: string;
-    titleLine2: string;
-    description: string;
-    watchEpisode: string;
-    showAll: string;
-    showLess: string;
   };
   about: {
     eyebrow: string;
@@ -151,6 +139,27 @@ export interface TranslationSchema {
       period: string;
       responsibilities: string[];
     }[];
+  };
+  portfolio: {
+    eyebrow: string;
+    titleStart: string;
+    titleAccent: string;
+    description: string;
+    searchPlaceholder: string;
+    loadMore: string;
+    showingCount: (shown: number, total: number) => string;
+    emptyState: string;
+    watchBtn: string;
+    categories: Record<PortfolioCategory, string>;
+  };
+  aniko: {
+    eyebrow: string;
+    titleLine1: string;
+    titleLine2: string;
+    description: string;
+    watchEpisode: string;
+    showAll: string;
+    showLess: string;
   };
   contact: {
     eyebrow: string;
@@ -189,13 +198,14 @@ export interface TranslationSchema {
 export const translations: Record<Language, TranslationSchema> = {
   pt: {
     meta: {
-      title: 'Henrique Neto — Editor de Vídeo e Motion Designer | Direct Response e IA',
+      title: 'Henrique Neto — Editor de Vídeo e Motion Designer | Reels, Criativos e IA',
       htmlLang: 'pt-BR',
     },
     nav: {
-      directResponse: 'Direct Response',
-      aiLab: 'IA para Vídeo',
+      reels: 'Reels & Criativos',
       services: 'Serviços',
+      aiLab: 'IA para Vídeo',
+      directResponse: 'Direct Response',
       courses: 'Cursos',
       about: 'Sobre & Gestão',
       portfolio: 'Arquivo',
@@ -206,36 +216,134 @@ export const translations: Record<Language, TranslationSchema> = {
     hero: {
       nameBadge: 'Henrique Neto · H.N Visuals',
       remoteBadge: 'Trabalho remoto',
-      roles: ['EDITOR DE VÍDEO', 'MOTION DESIGNER', 'GESTÃO DE PÓS-PRODUÇÃO'],
+      roles: ['EDITOR DE VÍDEO', 'MOTION DESIGNER', 'REELS & PÓS-PRODUÇÃO'],
       titleLine1: 'Editor de Vídeo &',
       titleLine2: 'Motion Designer',
       positioning:
-        'Direct Response, reels e criativos para redes sociais, IA para vídeo e infoprodutos.',
+        'Reels e criativos para redes sociais. Motion, IA para vídeo e infoprodutos.',
       proofLine:
-        'Desde 2020 · +100 cursos editados para Kiwify e Hotmart · gestão de pipeline e time de pós-produção',
+        'Desde 2020 · entregas recorrentes em volume para várias contas · +100 cursos editados para Kiwify e Hotmart',
       description:
-        'Atuação completa em edição para performance, produção recorrente de reels em volume para múltiplas contas, videoaulas com avatares de IA e coordenação de pós-produção.',
+        'Atuação focada em edição recorrente de reels e criativos em volume para marcas, agências e criadores, além de Motion Design 2D, produção com IA, VSLs e gestão de pós-produção.',
       ctaWhatsapp: 'Falar no WhatsApp',
       ctaWork: 'Ver trabalhos',
       parallaxHintDesktop: 'Mova o mouse · Parallax 6 camadas',
-      parallaxHintMobile: 'Toque para interagir · Parallax 6 camadas',
+      parallaxHintMobile: 'Toque ou deslize · Parallax 6 camadas',
       recDot: 'REC',
       cameraSpecs: 'F3.3 / ISO 400',
       fps: '4K 60FPS',
       timecode: '00:00:00:00',
       obstacleTitle: 'Obstáculo da pista',
       dimensions: [
-        { tag: 'CRIATIVO', desc: 'Edição, storytelling, motion design 2D e direção visual.' },
-        { tag: 'TÉCNICO', desc: 'Pós-produção avançada, IA para vídeo, animação e soluções complexas.' },
-        { tag: 'GESTÃO', desc: 'Coordenação de pipeline, supervisão de qualidade e produção em volume.' },
+        { tag: 'CRIATIVO', desc: 'Reels em volume, storytelling, motion design 2D e direção visual.' },
+        { tag: 'TÉCNICO', desc: 'Pós-produção avançada, IA para vídeo, animação e color grading.' },
+        { tag: 'GESTÃO', desc: 'Coordenação de pipeline, supervisão de qualidade e constância de entrega.' },
+      ],
+    },
+    reelsShowcase: {
+      eyebrow: '01 // REELS & CRIATIVOS',
+      titleStart: 'REELS E CRIATIVOS',
+      titleAccent: 'EM VOLUME',
+      subtitle:
+        'Edição recorrente para marcas, agências e criadores, atendendo várias contas ao mesmo tempo com identidade consistente, ritmo de retenção e constância para o calendário de redes sociais.',
+      ctaWhatsapp: 'Orçar no WhatsApp',
+      seeAllArchive: 'Ver no arquivo',
+    },
+    services: {
+      eyebrow: '02 // SERVIÇOS',
+      titleStart: 'COMO POSSO',
+      titleAccent: 'ATENDER SUA OPERAÇÃO',
+      subtitle:
+        'Atendimento remoto para contratos recorrentes mensais, vagas fixas e projetos pontuais — da produção contínua de reels para múltiplas contas à supervisão de pós-produção.',
+      viewExamples: 'Ver exemplos',
+      viewManagement: 'Ver gestão & trajetória',
+      cardCta: 'Orçar no WhatsApp',
+      retainerEyebrow: 'CONTRATOS RECORRENTES & PROJETOS',
+      retainerTitle: 'Precisa de ritmo constante em reels ou reforço na pós-produção?',
+      retainerCta: 'Conversar no WhatsApp',
+      items: [
+        {
+          id: 'reels-social',
+          badge: 'RECORRENTE · VOLUME',
+          title: 'Reels e Criativos para Redes Sociais',
+          desc: 'Edição recorrente em volume para marcas, agências e criadores, atendendo várias contas ao mesmo tempo com consistência de identidade e ritmo de entrega para calendário de conteúdo.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+          portfolioCategory: 'social',
+        },
+        {
+          id: 'motion-design',
+          badge: 'AFTER EFFECTS 2D',
+          title: 'Motion Design',
+          desc: 'Vinhetas de abertura, animações 2D, tipografia cinética, colagens animadas e peças gráficas em movimento.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+          portfolioCategory: 'motion',
+        },
+        {
+          id: 'ai-video',
+          badge: 'IA + PÓS-PRODUÇÃO',
+          title: 'IA para Vídeo',
+          desc: 'Criação de avatares digitais, clone de voz autorizado, Lip Sync e produção de videoaulas finalizadas com edição tradicional.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+          portfolioCategory: 'ai',
+        },
+        {
+          id: 'courses-infoproducts',
+          badge: 'HOTMART · KIWIFY',
+          title: 'Cursos e Infoprodutos',
+          desc: 'Edição de aulas, módulos completos, masterclasses e materiais de funil com padronização visual e clareza didática.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+          portfolioCategory: 'courses',
+        },
+        {
+          id: 'ads-direct-response',
+          badge: 'VSLS & ANÚNCIOS',
+          title: 'Anúncios e Direct Response',
+          desc: 'VSLs, vídeos de vendas e criativos de performance com foco em retenção e variações de gancho para testes.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+          portfolioCategory: 'vsl',
+        },
+        {
+          id: 'post-management',
+          badge: 'PIPELINE & TIME',
+          title: 'Gestão de Pós-Produção',
+          desc: 'Estruturação de pipeline, padronização de qualidade, revisão técnica e coordenação de entregas em equipe.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+        },
+      ],
+    },
+    aiLab: {
+      eyebrow: '03 // IA PARA VÍDEO',
+      titleStart: 'PRODUÇÃO AUDIOVISUAL COM',
+      titleAccent: 'INTELIGÊNCIA ARTIFICIAL',
+      subtitle:
+        'Fluxo profissional unindo roteiro, avatares digitais a partir de fotos e vídeos de referência, clone de voz autorizado e Lip Sync — sempre finalizados com edição manual no Premiere Pro.',
+      originalLabel: '01. Vídeo Matriz de Referência (Câmera)',
+      originalBadge: 'REFERÊNCIA',
+      originalNoteTitle: 'Captação original de referência',
+      originalDesc:
+        'Material curto de referência utilizado para mapeamento facial, expressões, criação do avatar e reprodução vocal autorizada.',
+      cloneLabel: '02. Videoaula Finalizada (Avatar IA + Pós-Produção)',
+      cloneBadge: 'IA + PREMIERE PRO',
+      cloneNoteTitle: 'Integração IA + edição tradicional',
+      cloneDesc:
+        'Avatar digital e voz sincronizados (Lip Sync) integrados à montagem manual no Premiere Pro: cortes, trilha, B-rolls e legendagem.',
+      workflowTitle: 'FLUXO DE PRODUÇÃO COM IA (ROTEIRO · CLONE DE VOZ · AVATAR · EDIÇÃO)',
+      workflowSteps: [
+        { code: '01', label: 'Roteiro & Referência' },
+        { code: '02', label: 'Criação do Avatar' },
+        { code: '03', label: 'Clone de Voz (Autorizado)' },
+        { code: '04', label: 'Novo Ambiente Visual' },
+        { code: '05', label: 'Sincronização Lip Sync' },
+        { code: '06', label: 'Edição & Motion Manual' },
+        { code: '07', label: 'Entrega para Plataformas' },
       ],
     },
     directResponse: {
-      eyebrow: '01 // DIRECT RESPONSE',
+      eyebrow: '04 // DIRECT RESPONSE & VSLS',
       titleStart: 'VSLS & CRIATIVOS',
       titleAccent: 'DE PERFORMANCE',
       subtitle:
-        'Edição orientada à retenção, clareza de oferta e ritmo comercial — estruturada para sustentar a atenção do gancho inicial até a chamada para ação.',
+        'Além da frente de reels e redes sociais, também edito VSLs e peças de vendas estruturadas para retenção e apresentação clara de ofertas.',
       disclaimer:
         'Atuação focada na execução audiovisual (edição, montagem, retenção e motion graphics), sem atribuição de copywriting ou gestão de tráfego pago.',
       capabilities: [
@@ -265,97 +373,8 @@ export const translations: Record<Language, TranslationSchema> = {
         result: 'Resultado',
       },
     },
-    aiLab: {
-      eyebrow: '02 // IA PARA VÍDEO',
-      titleStart: 'PRODUÇÃO AUDIOVISUAL COM',
-      titleAccent: 'INTELIGÊNCIA ARTIFICIAL',
-      subtitle:
-        'Fluxo profissional unindo roteiro, avatares digitais a partir de fotos e vídeos de referência, clone de voz autorizado e Lip Sync — sempre finalizados com edição manual no Premiere Pro.',
-      originalLabel: '01. Vídeo Matriz de Referência (Câmera)',
-      originalBadge: 'REFERÊNCIA',
-      originalNoteTitle: 'Captação original de referência',
-      originalDesc:
-        'Material curto de referência utilizado para mapeamento facial, expressões, criação do avatar e reprodução vocal autorizada.',
-      cloneLabel: '02. Videoaula Finalizada (Avatar IA + Pós-Produção)',
-      cloneBadge: 'IA + PREMIERE PRO',
-      cloneNoteTitle: 'Integração IA + edição tradicional',
-      cloneDesc:
-        'Avatar digital e voz sincronizados (Lip Sync) integrados à montagem manual no Premiere Pro: cortes, trilha, B-rolls e legendagem.',
-      workflowTitle: 'FLUXO DE PRODUÇÃO COM IA (ROTEIRO · CLONE DE VOZ · AVATAR · EDIÇÃO)',
-      workflowSteps: [
-        { code: '01', label: 'Roteiro & Referência' },
-        { code: '02', label: 'Criação do Avatar' },
-        { code: '03', label: 'Clone de Voz (Autorizado)' },
-        { code: '04', label: 'Novo Ambiente Visual' },
-        { code: '05', label: 'Sincronização Lip Sync' },
-        { code: '06', label: 'Edição & Motion Manual' },
-        { code: '07', label: 'Entrega para Plataformas' },
-      ],
-    },
-    services: {
-      eyebrow: '03 // SERVIÇOS',
-      titleStart: 'COMO POSSO',
-      titleAccent: 'ATENDER SUA OPERAÇÃO',
-      subtitle:
-        'Atendimento para vagas fixas, contratos recorrentes mensais e projetos pontuais — da produção diária de reels em volume à coordenação de pós-produção.',
-      viewExamples: 'Ver exemplos',
-      viewManagement: 'Ver gestão & trajetória',
-      cardCta: 'Orçar no WhatsApp',
-      retainerEyebrow: 'PACOTES MENSAIS & PROJETOS',
-      retainerTitle: 'Precisa de ritmo constante de entrega ou reforço na pós-produção?',
-      retainerCta: 'Conversar sobre pacotes e vagas',
-      items: [
-        {
-          id: 'reels-social',
-          badge: 'RECORRENTE · VOLUME',
-          title: 'Reels e Criativos para Redes Sociais',
-          desc: 'Edição recorrente em volume para marcas, agências e criadores, atendendo várias contas ao mesmo tempo com consistência de identidade e ritmo de entrega para calendário de conteúdo.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-          portfolioCategory: 'social',
-        },
-        {
-          id: 'ads-direct-response',
-          badge: 'PERFORMANCE',
-          title: 'Anúncios e Direct Response',
-          desc: 'VSLs, vídeos de vendas e criativos de performance com foco em retenção e variações de gancho para testes.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-          portfolioCategory: 'vsl',
-        },
-        {
-          id: 'ai-video',
-          badge: 'IA + PÓS-PRODUÇÃO',
-          title: 'IA para Vídeo',
-          desc: 'Criação de avatares digitais, clone de voz autorizado, Lip Sync e produção de videoaulas finalizadas com edição tradicional.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-          portfolioCategory: 'ai',
-        },
-        {
-          id: 'courses-infoproducts',
-          badge: 'HOTMART · KIWIFY',
-          title: 'Cursos e Infoprodutos',
-          desc: 'Edição de aulas, módulos completos, masterclasses e materiais de funil com padronização visual e clareza didática.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-          portfolioCategory: 'courses',
-        },
-        {
-          id: 'motion-design',
-          badge: 'AFTER EFFECTS 2D',
-          title: 'Motion Design',
-          desc: 'Vinhetas de abertura, animações 2D, tipografia cinética, colagens animadas e peças gráficas em movimento.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-          portfolioCategory: 'motion',
-        },
-        {
-          id: 'post-management',
-          badge: 'PIPELINE & TIME',
-          title: 'Gestão de Pós-Produção',
-          desc: 'Estruturação de pipeline, padronização de qualidade, revisão técnica e coordenação de entregas em equipe.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-        },
-      ],
-    },
     coursesSection: {
-      eyebrow: '04 // CURSOS E INFOPRODUTOS',
+      eyebrow: '05 // CURSOS E INFOPRODUTOS',
       titleStart: 'PRODUÇÃO EM ESCALA PARA',
       titleAccent: 'KIWIFY & HOTMART',
       subtitle:
@@ -378,15 +397,15 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     about: {
-      eyebrow: '05 // SOBRE & GESTÃO',
+      eyebrow: '06 // SOBRE & GESTÃO',
       titleStart: 'CRIATIVO, TÉCNICO',
       titleAccent: '& GESTÃO DE PIPELINE',
       photoRole: 'Editor de Vídeo · Motion Designer',
       photoBadge: 'TRABALHO REMOTO',
       bioP1:
-        'Henrique Neto atua desde 2020 reunindo edição audiovisual, Motion Design 2D, produção de vídeos com IA e gestão de operações de pós-produção em alto volume.',
+        'Henrique Neto atua desde 2020 reunindo edição de reels e criativos em volume, Motion Design 2D, produção de vídeos com IA e gestão de pós-produção.',
       bioP2:
-        'Executa diretamente demandas de maior complexidade — VSLs, criativos para redes sociais, animações, correção de cor, avatares com IA e projetos com múltiplas rodadas de refinamento.',
+        'Executa diretamente demandas de maior complexidade — reels para múltiplas contas, animações, VSLs, correção de cor, avatares com IA e projetos com múltiplas rodadas de refinamento.',
       bioP3:
         'Na gestão de produção, orienta editores, padroniza a qualidade técnica e visual das entregas e organiza pipelines para manter previsibilidade em escala.',
       formationsTitle: 'Formação Técnica',
@@ -399,12 +418,12 @@ export const translations: Record<Language, TranslationSchema> = {
       leadershipTitle: 'Edição Avançada · Motion Design · Supervisão de Pós-Produção',
       leadershipBlocks: [
         {
-          tag: 'GESTÃO',
-          title: 'Coordenação & Qualidade',
+          tag: 'ESCALA',
+          title: 'Produção em Alto Volume',
           points: [
-            'Supervisão técnica e visual das entregas do time de edição.',
-            'Orientação e padronização de qualidade para outros editores.',
-            'Intervenção direta em demandas complexas e projetos críticos.',
+            'Atendimento recorrente de múltiplas contas em reels e criativos.',
+            '+100 cursos editados para plataformas como Kiwify e Hotmart.',
+            'Gestão de demandas simultâneas e organização de pipeline.',
           ],
         },
         {
@@ -417,12 +436,12 @@ export const translations: Record<Language, TranslationSchema> = {
           ],
         },
         {
-          tag: 'ESCALA',
-          title: 'Produção em Alto Volume',
+          tag: 'GESTÃO',
+          title: 'Coordenação & Qualidade',
           points: [
-            '+100 cursos editados para plataformas como Kiwify e Hotmart.',
-            'Atendimento recorrente de múltiplas contas em reels e criativos.',
-            'Gestão de demandas simultâneas e organização de pipeline.',
+            'Supervisão técnica e visual das entregas do time de edição.',
+            'Orientação e padronização de qualidade para outros editores.',
+            'Intervenção direta em demandas complexas e projetos críticos.',
           ],
         },
       ],
@@ -459,7 +478,7 @@ export const translations: Record<Language, TranslationSchema> = {
         {
           value: 'Desde 2020',
           label: 'Experiência Profissional',
-          detail: 'Edição de vídeo, Motion Design, YouTube, anúncios e pós-produção.',
+          detail: 'Reels em volume, Motion Design, YouTube, anúncios e pós-produção.',
         },
         {
           value: '+100',
@@ -521,11 +540,11 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     portfolio: {
-      eyebrow: '06 // ARQUIVO DE TRABALHOS',
+      eyebrow: '07 // ARQUIVO DE TRABALHOS',
       titleStart: 'PORTFÓLIO',
       titleAccent: 'COMPLETO',
       description:
-        'Acervo real organizado por prioridade estratégica e filtrável por categoria ou palavra-chave. Clique em qualquer vídeo para abrir o player com ficha técnica.',
+        'Acervo real começando por redes sociais, publicidade e gastronomia — filtrável por categoria ou palavra-chave. Clique em qualquer vídeo para abrir o player.',
       searchPlaceholder: 'Buscar por projeto, cliente ou formato...',
       loadMore: 'Carregar mais projetos',
       showingCount: (shown, total) => `Exibindo ${shown} de ${total} projetos`,
@@ -533,14 +552,14 @@ export const translations: Record<Language, TranslationSchema> = {
       watchBtn: 'Assistir',
       categories: {
         all: 'Todos',
-        vsl: 'VSLs / Direct Response',
+        social: 'Redes Sociais',
         commercial: 'Publicidade',
-        ai: 'IA para Vídeo',
-        courses: 'Cursos e Educação',
+        gastronomy: 'Gastronomia',
         motion: 'Motion Design',
         youtube: 'YouTube',
-        gastronomy: 'Gastronomia',
-        social: 'Redes Sociais',
+        ai: 'IA para Vídeo',
+        courses: 'Cursos e Educação',
+        vsl: 'VSLs / Direct Response',
         institutional: 'Institucionais',
         sports: 'Esportes',
         technology: 'Tecnologia',
@@ -548,7 +567,7 @@ export const translations: Record<Language, TranslationSchema> = {
       },
     },
     aniko: {
-      eyebrow: '07 // PROJETO AUTORAL',
+      eyebrow: '08 // PROJETO AUTORAL',
       titleLine1: 'ANIKO',
       titleLine2: 'ANIMAÇÃO COM PROPÓSITO',
       description:
@@ -558,11 +577,11 @@ export const translations: Record<Language, TranslationSchema> = {
       showLess: 'Mostrar menos',
     },
     contact: {
-      eyebrow: '08 // CONTATO',
+      eyebrow: '09 // CONTATO',
       titleStart: 'VAMOS CONVERSAR SOBRE',
       titleAccent: 'SEU PROJETO OU VAGA.',
       subtitle:
-        'Entre em contato para vagas em edição e motion design, pacotes mensais de reels e criativos em volume, VSLs, produção com IA ou gestão de pós-produção.',
+        'Entre em contato para edição recorrente de reels e criativos em volume, vagas em edição e motion design, produção com IA, VSLs ou gestão de pós-produção.',
       availability: 'Trabalho remoto · CLT, PJ ou projetos',
       whatsappBtn: 'Falar no WhatsApp',
       resumeBtn: 'Baixar currículo (PDF)',
@@ -593,13 +612,14 @@ export const translations: Record<Language, TranslationSchema> = {
   },
   en: {
     meta: {
-      title: 'Henrique Neto — Video Editor & Motion Designer | Direct Response & AI Video',
+      title: 'Henrique Neto — Video Editor & Motion Designer | Reels, Creatives & AI Video',
       htmlLang: 'en-US',
     },
     nav: {
-      directResponse: 'Direct Response',
-      aiLab: 'AI Video',
+      reels: 'Reels & Creatives',
       services: 'Services',
+      aiLab: 'AI Video',
+      directResponse: 'Direct Response',
       courses: 'Courses',
       about: 'About & Lead',
       portfolio: 'Archive',
@@ -610,36 +630,134 @@ export const translations: Record<Language, TranslationSchema> = {
     hero: {
       nameBadge: 'Henrique Neto · H.N Visuals',
       remoteBadge: 'Remote work',
-      roles: ['VIDEO EDITOR', 'MOTION DESIGNER', 'POST-PRODUCTION LEAD'],
+      roles: ['VIDEO EDITOR', 'MOTION DESIGNER', 'REELS & POST-PRODUCTION'],
       titleLine1: 'Video Editor &',
       titleLine2: 'Motion Designer',
       positioning:
-        'Direct Response, social media reels & ad creatives, AI video production, and digital courses.',
+        'Reels & social media creatives. Motion design, AI video, and digital courses.',
       proofLine:
-        'Since 2020 · 100+ courses edited for Kiwify & Hotmart · post-production pipeline & team management',
+        'Since 2020 · high-volume recurring editing for multiple accounts · 100+ courses edited for Kiwify & Hotmart',
       description:
-        'Hands-on execution across performance ads, high-volume recurring social media reels for multiple accounts, AI avatar video lessons, and post-production coordination.',
+        'Focused on recurring high-volume social media reels and ad creatives for brands, agencies, and creators, alongside 2D Motion Design, AI video production, VSLs, and post-production management.',
       ctaWhatsapp: 'Message on WhatsApp',
       ctaWork: 'View Work',
       parallaxHintDesktop: 'Move cursor · 6-layer parallax',
-      parallaxHintMobile: 'Touch to interact · 6-layer parallax',
+      parallaxHintMobile: 'Touch or drag · 6-layer parallax',
       recDot: 'REC',
       cameraSpecs: 'F3.3 / ISO 400',
       fps: '4K 60FPS',
       timecode: '00:00:00:00',
       obstacleTitle: 'Track obstacle',
       dimensions: [
-        { tag: 'CREATIVE', desc: 'Editing, storytelling, 2D motion design, and visual direction.' },
-        { tag: 'TECHNICAL', desc: 'Advanced post-production, AI video workflows, and animation.' },
-        { tag: 'LEADERSHIP', desc: 'Pipeline management, quality supervision, and high-volume delivery.' },
+        { tag: 'CREATIVE', desc: 'High-volume reels, storytelling, 2D motion design, and visual direction.' },
+        { tag: 'TECHNICAL', desc: 'Advanced post-production, AI video workflows, animation, and color grading.' },
+        { tag: 'LEADERSHIP', desc: 'Pipeline management, quality supervision, and reliable delivery cadence.' },
+      ],
+    },
+    reelsShowcase: {
+      eyebrow: '01 // REELS & CREATIVES',
+      titleStart: 'REELS & CREATIVES',
+      titleAccent: 'AT SCALE',
+      subtitle:
+        'Recurring high-volume editing for brands, agencies, and creators — handling multiple accounts simultaneously with consistent visual identity, retention pacing, and dependable calendar cadence.',
+      ctaWhatsapp: 'Inquire on WhatsApp',
+      seeAllArchive: 'Browse in archive',
+    },
+    services: {
+      eyebrow: '02 // SERVICES',
+      titleStart: 'HOW I CAN SUPPORT',
+      titleAccent: 'YOUR PRODUCTION',
+      subtitle:
+        'Remote availability for recurring monthly retainers, full-time roles, and project work — from continuous multi-account reels production to post-production supervision.',
+      viewExamples: 'View examples',
+      viewManagement: 'View management & bio',
+      cardCta: 'Inquire on WhatsApp',
+      retainerEyebrow: 'MONTHLY RETAINERS & PROJECTS',
+      retainerTitle: 'Need consistent reels output or senior post-production support?',
+      retainerCta: 'Chat on WhatsApp',
+      items: [
+        {
+          id: 'reels-social',
+          badge: 'RECURRING · HIGH VOLUME',
+          title: 'Reels & Social Media Creatives',
+          desc: 'High-volume recurring editing for brands, agencies, and creators, handling multiple accounts simultaneously with consistent identity and content-calendar cadence.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+          portfolioCategory: 'social',
+        },
+        {
+          id: 'motion-design',
+          badge: 'AFTER EFFECTS 2D',
+          title: 'Motion Design',
+          desc: 'Animated intros, 2D animations, kinetic typography, animated collages, and motion graphics packages.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+          portfolioCategory: 'motion',
+        },
+        {
+          id: 'ai-video',
+          badge: 'AI + POST-PRODUCTION',
+          title: 'AI Video Production',
+          desc: 'Digital avatars, authorized voice cloning, Lip Sync, and AI-powered online lessons finished with traditional editing.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+          portfolioCategory: 'ai',
+        },
+        {
+          id: 'courses-infoproducts',
+          badge: 'HOTMART · KIWIFY',
+          title: 'Courses & Digital Products',
+          desc: 'Lesson editing, full course modules, masterclasses, and funnel videos with clean visual standards.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+          portfolioCategory: 'courses',
+        },
+        {
+          id: 'ads-direct-response',
+          badge: 'VSLS & ADS',
+          title: 'Ads & Direct Response',
+          desc: 'VSLs, sales videos, and performance creatives engineered for retention and hook testing variations.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+          portfolioCategory: 'vsl',
+        },
+        {
+          id: 'post-management',
+          badge: 'PIPELINE & TEAM',
+          title: 'Post-Production Management',
+          desc: 'Workflow setup, quality standards, technical review, and team delivery coordination.',
+          placeholderNote: '[INSERIR: volume/prazo]',
+        },
+      ],
+    },
+    aiLab: {
+      eyebrow: '03 // AI VIDEO PRODUCTION',
+      titleStart: 'AUDIOVISUAL PRODUCTION WITH',
+      titleAccent: 'ARTIFICIAL INTELLIGENCE',
+      subtitle:
+        'Production workflow combining scripts, digital avatars from reference footage, authorized voice cloning, and Lip Sync — always finished with manual Premiere Pro editing.',
+      originalLabel: '01. Raw Reference Footage (Camera)',
+      originalBadge: 'REFERENCE',
+      originalNoteTitle: 'Original reference recording',
+      originalDesc:
+        'Short reference clip used for facial mapping, expressions, avatar construction, and authorized voice synthesis.',
+      cloneLabel: '02. Final Edited Lesson (AI Avatar + Post-Production)',
+      cloneBadge: 'AI + PREMIERE PRO',
+      cloneNoteTitle: 'AI + traditional editing integration',
+      cloneDesc:
+        'Synchronized digital avatar and voice (Lip Sync) integrated into manual Premiere Pro assembly: cuts, score, B-roll, and captions.',
+      workflowTitle: 'AI PRODUCTION WORKFLOW (SCRIPT · VOICE CLONE · AVATAR · EDITING)',
+      workflowSteps: [
+        { code: '01', label: 'Script & Reference' },
+        { code: '02', label: 'Avatar Creation' },
+        { code: '03', label: 'Authorized Voice Clone' },
+        { code: '04', label: 'Visual Environment' },
+        { code: '05', label: 'Lip Sync Alignment' },
+        { code: '06', label: 'Manual Edit & Motion' },
+        { code: '07', label: 'Platform Delivery' },
       ],
     },
     directResponse: {
-      eyebrow: '01 // DIRECT RESPONSE',
+      eyebrow: '04 // DIRECT RESPONSE & VSLS',
       titleStart: 'VSLS & PERFORMANCE',
       titleAccent: 'AD CREATIVES',
       subtitle:
-        'Retention-driven editing built for clear offer presentation — structured to hold viewer attention from the opening hook through the call to action.',
+        'Alongside social media reels and creatives, I also edit VSLs and sales videos structured for retention and clear offer presentation.',
       disclaimer:
         'Scope focused strictly on audiovisual execution (editing, pacing, retention, and motion graphics), not copywriting or paid media buying.',
       capabilities: [
@@ -669,97 +787,8 @@ export const translations: Record<Language, TranslationSchema> = {
         result: 'Result',
       },
     },
-    aiLab: {
-      eyebrow: '02 // AI VIDEO PRODUCTION',
-      titleStart: 'AUDIOVISUAL PRODUCTION WITH',
-      titleAccent: 'ARTIFICIAL INTELLIGENCE',
-      subtitle:
-        'Production workflow combining scripts, digital avatars from reference footage, authorized voice cloning, and Lip Sync — always finished with manual Premiere Pro editing.',
-      originalLabel: '01. Raw Reference Footage (Camera)',
-      originalBadge: 'REFERENCE',
-      originalNoteTitle: 'Original reference recording',
-      originalDesc:
-        'Short reference clip used for facial mapping, expressions, avatar construction, and authorized voice synthesis.',
-      cloneLabel: '02. Final Edited Lesson (AI Avatar + Post-Production)',
-      cloneBadge: 'AI + PREMIERE PRO',
-      cloneNoteTitle: 'AI + traditional editing integration',
-      cloneDesc:
-        'Synchronized digital avatar and voice (Lip Sync) integrated into manual Premiere Pro assembly: cuts, score, B-roll, and captions.',
-      workflowTitle: 'AI PRODUCTION WORKFLOW (SCRIPT · VOICE CLONE · AVATAR · EDITING)',
-      workflowSteps: [
-        { code: '01', label: 'Script & Reference' },
-        { code: '02', label: 'Avatar Creation' },
-        { code: '03', label: 'Authorized Voice Clone' },
-        { code: '04', label: 'Visual Environment' },
-        { code: '05', label: 'Lip Sync Alignment' },
-        { code: '06', label: 'Manual Edit & Motion' },
-        { code: '07', label: 'Platform Delivery' },
-      ],
-    },
-    services: {
-      eyebrow: '03 // SERVICES',
-      titleStart: 'HOW I CAN SUPPORT',
-      titleAccent: 'YOUR PRODUCTION',
-      subtitle:
-        'Available for full-time roles, monthly retainers, and project engagements — from high-volume recurring social reels to post-production supervision.',
-      viewExamples: 'View examples',
-      viewManagement: 'View management & bio',
-      cardCta: 'Inquire on WhatsApp',
-      retainerEyebrow: 'MONTHLY PACKAGES & PROJECTS',
-      retainerTitle: 'Need consistent delivery cadence or senior post-production support?',
-      retainerCta: 'Discuss packages & roles',
-      items: [
-        {
-          id: 'reels-social',
-          badge: 'RECURRING · HIGH VOLUME',
-          title: 'Reels & Social Media Creatives',
-          desc: 'High-volume recurring editing for brands, agencies, and creators, handling multiple accounts simultaneously with consistent identity and content-calendar cadence.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-          portfolioCategory: 'social',
-        },
-        {
-          id: 'ads-direct-response',
-          badge: 'PERFORMANCE',
-          title: 'Ads & Direct Response',
-          desc: 'VSLs, sales videos, and performance creatives engineered for retention and hook testing variations.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-          portfolioCategory: 'vsl',
-        },
-        {
-          id: 'ai-video',
-          badge: 'AI + POST-PRODUCTION',
-          title: 'AI Video Production',
-          desc: 'Digital avatars, authorized voice cloning, Lip Sync, and AI-powered online lessons finished with traditional editing.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-          portfolioCategory: 'ai',
-        },
-        {
-          id: 'courses-infoproducts',
-          badge: 'HOTMART · KIWIFY',
-          title: 'Courses & Digital Products',
-          desc: 'Lesson editing, full course modules, masterclasses, and funnel videos with clean visual standards.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-          portfolioCategory: 'courses',
-        },
-        {
-          id: 'motion-design',
-          badge: 'AFTER EFFECTS 2D',
-          title: 'Motion Design',
-          desc: 'Animated intros, 2D animations, kinetic typography, animated collages, and motion graphics packages.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-          portfolioCategory: 'motion',
-        },
-        {
-          id: 'post-management',
-          badge: 'PIPELINE & TEAM',
-          title: 'Post-Production Management',
-          desc: 'Workflow setup, quality standards, technical review, and team delivery coordination.',
-          placeholderNote: '[INSERIR: volume/prazo]',
-        },
-      ],
-    },
     coursesSection: {
-      eyebrow: '04 // COURSES & DIGITAL PRODUCTS',
+      eyebrow: '05 // COURSES & DIGITAL PRODUCTS',
       titleStart: 'HIGH-VOLUME EDITING FOR',
       titleAccent: 'KIWIFY & HOTMART',
       subtitle:
@@ -782,15 +811,15 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     about: {
-      eyebrow: '05 // ABOUT & MANAGEMENT',
+      eyebrow: '06 // ABOUT & MANAGEMENT',
       titleStart: 'CREATIVE, TECHNICAL',
       titleAccent: '& PIPELINE LEADERSHIP',
       photoRole: 'Video Editor · Motion Designer',
       photoBadge: 'REMOTE WORK',
       bioP1:
-        'Since 2020, Henrique Neto has combined hands-on video editing, 2D Motion Design, AI video production, and high-volume post-production management.',
+        'Since 2020, Henrique Neto has combined high-volume reels & social creative editing, 2D Motion Design, AI video production, and post-production management.',
       bioP2:
-        'Directly executes high-complexity deliverables — VSLs, social media creatives, animations, color grading, AI avatars, and multi-revision projects.',
+        'Directly executes high-complexity deliverables — multi-account reels, animations, VSLs, color grading, AI avatars, and multi-revision projects.',
       bioP3:
         'In production management, mentors editors, enforces technical and visual quality standards, and organizes pipelines for reliable scale.',
       formationsTitle: 'Technical Training',
@@ -803,12 +832,12 @@ export const translations: Record<Language, TranslationSchema> = {
       leadershipTitle: 'Senior Video Editing · Motion Design · Post-Production Supervision',
       leadershipBlocks: [
         {
-          tag: 'LEADERSHIP',
-          title: 'Coordination & Quality',
+          tag: 'SCALE',
+          title: 'High-Volume Production',
           points: [
-            'Technical and visual quality supervision of team editing deliverables.',
-            'Guidance and standardization for fellow video editors.',
-            'Direct intervention on complex and high-revision projects.',
+            'Recurring multi-account social media reels & ad creatives.',
+            '100+ online courses edited for Kiwify and Hotmart.',
+            'Simultaneous deadline management and pipeline organization.',
           ],
         },
         {
@@ -821,12 +850,12 @@ export const translations: Record<Language, TranslationSchema> = {
           ],
         },
         {
-          tag: 'SCALE',
-          title: 'High-Volume Production',
+          tag: 'LEADERSHIP',
+          title: 'Coordination & Quality',
           points: [
-            '100+ online courses edited for Kiwify and Hotmart.',
-            'Recurring multi-account social media reels & ad creatives.',
-            'Simultaneous deadline management and pipeline organization.',
+            'Technical and visual quality supervision of team editing deliverables.',
+            'Guidance and standardization for fellow video editors.',
+            'Direct intervention on complex and high-revision projects.',
           ],
         },
       ],
@@ -863,7 +892,7 @@ export const translations: Record<Language, TranslationSchema> = {
         {
           value: 'Since 2020',
           label: 'Professional Experience',
-          detail: 'Video editing, Motion Design, YouTube, ad creatives, and post-production.',
+          detail: 'High-volume reels, Motion Design, YouTube, ad creatives, and post-production.',
         },
         {
           value: '100+',
@@ -925,11 +954,11 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     portfolio: {
-      eyebrow: '06 // WORK ARCHIVE',
+      eyebrow: '07 // WORK ARCHIVE',
       titleStart: 'COMPLETE',
       titleAccent: 'PORTFOLIO',
       description:
-        'Real work archive ordered by strategic priority and filterable by category or keyword. Click any project to open the custom player and technical sheet.',
+        'Real work archive starting with social media, advertising, and gastronomy — filterable by category or keyword. Click any video to open the player.',
       searchPlaceholder: 'Search by project, client, or format...',
       loadMore: 'Load more projects',
       showingCount: (shown, total) => `Showing ${shown} of ${total} projects`,
@@ -937,14 +966,14 @@ export const translations: Record<Language, TranslationSchema> = {
       watchBtn: 'Watch',
       categories: {
         all: 'All Work',
-        vsl: 'VSLs / Direct Response',
+        social: 'Social Media',
         commercial: 'Advertising',
-        ai: 'AI Video',
-        courses: 'Courses & Education',
+        gastronomy: 'Gastronomy',
         motion: 'Motion Design',
         youtube: 'YouTube',
-        gastronomy: 'Gastronomy',
-        social: 'Social Media',
+        ai: 'AI Video',
+        courses: 'Courses & Education',
+        vsl: 'VSLs / Direct Response',
         institutional: 'Institutional',
         sports: 'Sports',
         technology: 'Technology',
@@ -952,7 +981,7 @@ export const translations: Record<Language, TranslationSchema> = {
       },
     },
     aniko: {
-      eyebrow: '07 // ORIGINAL PROJECT',
+      eyebrow: '08 // ORIGINAL PROJECT',
       titleLine1: 'ANIKO',
       titleLine2: 'ANIMATION WITH PURPOSE',
       description:
@@ -962,11 +991,11 @@ export const translations: Record<Language, TranslationSchema> = {
       showLess: 'Show less',
     },
     contact: {
-      eyebrow: '08 // CONTACT',
+      eyebrow: '09 // CONTACT',
       titleStart: 'LET’S DISCUSS YOUR',
       titleAccent: 'PROJECT OR ROLE.',
       subtitle:
-        'Reach out for video editing & motion design roles, monthly high-volume reels retainers, VSLs, AI video production, or post-production management.',
+        'Reach out for recurring high-volume reels and social creatives, video editing & motion design roles, AI video production, VSLs, or post-production management.',
       availability: 'Remote work · Full-time, contract, or project-based',
       whatsappBtn: 'Message on WhatsApp',
       resumeBtn: 'Download Resume (PDF)',

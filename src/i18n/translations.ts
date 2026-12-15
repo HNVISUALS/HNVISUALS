@@ -78,6 +78,8 @@ export interface TranslationSchema {
     titleStart: string;
     titleAccent: string;
     subtitle: string;
+    compareCalloutLabel: string;
+    compareCalloutText: string;
     originalLabel: string;
     originalBadge: string;
     originalNoteTitle: string;
@@ -312,21 +314,24 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     aiLab: {
-      eyebrow: '03 // IA PARA VÍDEO',
-      titleStart: 'PRODUÇÃO AUDIOVISUAL COM',
-      titleAccent: 'INTELIGÊNCIA ARTIFICIAL',
+      eyebrow: '03 // CLONES DE IA & VÍDEO',
+      titleStart: 'CLONES DE IA &',
+      titleAccent: 'PRODUÇÃO AUDIOVISUAL',
       subtitle:
-        'Fluxo profissional unindo roteiro, avatares digitais a partir de fotos e vídeos de referência, clone de voz autorizado e Lip Sync — sempre finalizados com edição manual no Premiere Pro.',
-      originalLabel: '01. Vídeo Matriz de Referência (Câmera)',
-      originalBadge: 'REFERÊNCIA',
-      originalNoteTitle: 'Captação original de referência',
+        'Criação de clones digitais realistas (avatar, voz autorizada, Lip Sync e novos cenários) a partir de poucos segundos de referência — sempre finalizados com edição manual no Premiere Pro.',
+      compareCalloutLabel: 'COMPARATIVO REAL — CLONE DE IA:',
+      compareCalloutText:
+        'À esquerda, a pessoa real gravada na câmera. À direita, um clone gerado por Inteligência Artificial (rosto, voz autorizada, gestos e novo cenário) integrado à edição manual.',
+      originalLabel: '01. Pessoa Real — Vídeo de Referência',
+      originalBadge: 'ORIGINAL · CÂMERA',
+      originalNoteTitle: 'Captação real de referência',
       originalDesc:
-        'Material curto de referência utilizado para mapeamento facial, expressões, criação do avatar e reprodução vocal autorizada.',
-      cloneLabel: '02. Videoaula Finalizada (Avatar IA + Pós-Produção)',
-      cloneBadge: 'IA + PREMIERE PRO',
-      cloneNoteTitle: 'Integração IA + edição tradicional',
+        'Apenas alguns segundos de gravação usados para mapear rosto, expressões e gerar o clone de IA e a voz autorizada.',
+      cloneLabel: '02. Clone de IA — Avatar, Voz e Cenário por IA',
+      cloneBadge: 'CLONE DE IA',
+      cloneNoteTitle: 'Resultado 100% clone de IA + edição manual',
       cloneDesc:
-        'Avatar digital e voz sincronizados (Lip Sync) integrados à montagem manual no Premiere Pro: cortes, trilha, B-rolls e legendagem.',
+        'Clone digital (imagem, voz sincronizada em Lip Sync e novo cenário) finalizado no Premiere Pro com cortes, trilha, B-rolls e legendas.',
       workflowTitle: 'FLUXO DE PRODUÇÃO COM IA (ROTEIRO · CLONE DE VOZ · AVATAR · EDIÇÃO)',
       workflowSteps: [
         { code: '01', label: 'Roteiro & Referência' },
@@ -726,21 +731,24 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
     },
     aiLab: {
-      eyebrow: '03 // AI VIDEO PRODUCTION',
-      titleStart: 'AUDIOVISUAL PRODUCTION WITH',
-      titleAccent: 'ARTIFICIAL INTELLIGENCE',
+      eyebrow: '03 // AI CLONES & VIDEO',
+      titleStart: 'AI CLONES &',
+      titleAccent: 'VIDEO PRODUCTION',
       subtitle:
-        'Production workflow combining scripts, digital avatars from reference footage, authorized voice cloning, and Lip Sync — always finished with manual Premiere Pro editing.',
-      originalLabel: '01. Raw Reference Footage (Camera)',
-      originalBadge: 'REFERENCE',
-      originalNoteTitle: 'Original reference recording',
+        'Realistic digital clones (AI avatar, authorized voice clone, Lip Sync, and new environments) built from short reference footage — always finished with manual Premiere Pro editing.',
+      compareCalloutLabel: 'REAL COMPARISON — AI CLONE:',
+      compareCalloutText:
+        'On the left, the real person recorded on camera. On the right, an AI-generated clone (face, authorized voice, gestures, and new environment) integrated into manual editing.',
+      originalLabel: '01. Real Person — Reference Footage',
+      originalBadge: 'ORIGINAL · CAMERA',
+      originalNoteTitle: 'Real reference recording',
       originalDesc:
-        'Short reference clip used for facial mapping, expressions, avatar construction, and authorized voice synthesis.',
-      cloneLabel: '02. Final Edited Lesson (AI Avatar + Post-Production)',
-      cloneBadge: 'AI + PREMIERE PRO',
-      cloneNoteTitle: 'AI + traditional editing integration',
+        'A short camera clip used to map facial expressions and build the AI avatar clone and authorized voice.',
+      cloneLabel: '02. AI Clone — AI Avatar, Voice & Scene',
+      cloneBadge: 'AI CLONE',
+      cloneNoteTitle: 'AI clone result + manual post-production',
       cloneDesc:
-        'Synchronized digital avatar and voice (Lip Sync) integrated into manual Premiere Pro assembly: cuts, score, B-roll, and captions.',
+        'Digital AI clone (visuals, Lip-Synced voice, and new environment) finished in Premiere Pro with cuts, score, B-roll, and captions.',
       workflowTitle: 'AI PRODUCTION WORKFLOW (SCRIPT · VOICE CLONE · AVATAR · EDITING)',
       workflowSteps: [
         { code: '01', label: 'Script & Reference' },

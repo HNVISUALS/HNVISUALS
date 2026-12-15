@@ -39,17 +39,30 @@ export const AiLabSection: React.FC = () => {
           </p>
         </div>
 
+        {/* Clear Before & After AI Clone Callout */}
+        <div className="border-l-4 border-[#e50920] bg-[#101112] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-sm sm:text-base text-[#f2e8d8] leading-relaxed">
+            <strong className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.14em] text-[#e50920] mr-2">
+              {t.aiLab.compareCalloutLabel}
+            </strong>
+            {t.aiLab.compareCalloutText}
+          </p>
+        </div>
+
         {/* Dual NLE Source / Program Monitors (Zero autoplay, preload="none") */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           <div className="bg-[#101112] border border-[#f2e8d8]/20 p-4 sm:p-6 flex flex-col justify-between space-y-5 shadow-2xl">
             <div className="flex items-center justify-between gap-2 border-b border-dashed border-[#684638]/70 pb-3 font-mono-tech text-xs">
               <span className="text-[#f2e8d8] font-semibold">{t.aiLab.originalLabel}</span>
-              <span className="bg-[#1d2021] border border-[#f2e8d8]/15 px-2 py-0.5 text-[10px] text-[#dfd2be]">
+              <span className="shrink-0 bg-[#1d2021] border border-[#f2e8d8]/25 px-2.5 py-0.5 text-[10px] font-semibold text-[#f2e8d8]">
                 {t.aiLab.originalBadge}
               </span>
             </div>
 
             <div className="relative aspect-video w-full bg-black overflow-hidden border border-[#f2e8d8]/15">
+              <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 bg-[#101112]/90 border border-[#f2e8d8]/25 px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#f2e8d8]">
+                {t.aiLab.originalBadge}
+              </span>
               <video
                 src={MEDIA_ASSETS.aiOriginalVideo}
                 poster={MEDIA_ASSETS.aiOriginalPoster}
@@ -69,15 +82,18 @@ export const AiLabSection: React.FC = () => {
           <div className="bg-[#101112] border-2 border-[#e50920] p-4 sm:p-6 flex flex-col justify-between space-y-5 shadow-2xl">
             <div className="flex items-center justify-between gap-2 border-b border-dashed border-[#e50920]/60 pb-3 font-mono-tech text-xs">
               <span className="text-[#f2e8d8] font-semibold flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#e50920] blinking-dot" />
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#e50920] blinking-dot" />
                 {t.aiLab.cloneLabel}
               </span>
-              <span className="bg-[#e50920] px-2 py-0.5 text-[10px] text-[#f2e8d8] font-semibold">
+              <span className="shrink-0 bg-[#e50920] px-2.5 py-0.5 text-[10px] text-[#f2e8d8] font-bold">
                 {t.aiLab.cloneBadge}
               </span>
             </div>
 
             <div className="relative aspect-video w-full bg-black overflow-hidden border border-[#e50920]/40">
+              <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 bg-[#e50920] px-2.5 py-1 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#f2e8d8] shadow-md">
+                {t.aiLab.cloneBadge}
+              </span>
               <video
                 src={MEDIA_ASSETS.aiCloneVideo}
                 poster={MEDIA_ASSETS.aiClonePoster}

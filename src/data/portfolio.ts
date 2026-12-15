@@ -130,7 +130,7 @@ export const REELS_SHOWCASE_IDS: string[] = [
   'trattoria-camillis',
   'panda-origem',
   'philipeia-felicidades',
-  'reels-dinamico-social',
+  'gabriel-restaurante',
   'squeeze-black',
   'prediletto',
 ];
@@ -945,7 +945,6 @@ export const VIDEO_PROJECTS: VideoProject[] = [
     },
     role: { pt: 'Edição & Pós-Produção', en: 'Editing & Post-Production' },
     tools: ['Premiere Pro', 'After Effects'],
-    featured: true,
   },
   {
     id: 'squeeze-criancas',

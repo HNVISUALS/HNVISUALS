@@ -79,9 +79,9 @@ export const CONTACT_INFO = {
   whatsappUrl: `https://wa.me/5581988420706?text=${WHATSAPP_PREFILL}`,
   whatsappReelsUrl: `https://wa.me/5581988420706?text=${WHATSAPP_REELS_PREFILL}`,
   phoneDisplay: '+55 (81) 98842-0706',
-  email: 'henriquenetopsi@gmail.com',
-  emailUrl: 'mailto:henriquenetopsi@gmail.com',
-  linkedinUrl: 'https://www.linkedin.com/in/henrique-neto-8495b2223/',
+  email: 'henriquenetopssi1@gmail.com',
+  emailUrl: 'mailto:henriquenetopssi1@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/henrique-neto-834a52456/',
   resumePdfUrl: '/docs/curriculo-henrique-neto.pdf',
 };
 

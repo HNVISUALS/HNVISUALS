@@ -119,7 +119,7 @@ export const ContactFooter: React.FC = () => {
               <LinkedInIcon className="h-4 w-4 shrink-0 text-[#e50920]" />
               <div className="min-w-0">
                 <div className="text-[10px] uppercase tracking-wider text-[#dfd2be]/75">LinkedIn</div>
-                <div className="truncate font-semibold">/in/henrique-neto-8495b2223</div>
+                <div className="truncate font-semibold">/in/henrique-neto-834a52456</div>
               </div>
             </a>
           </div>
